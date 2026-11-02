@@ -20,7 +20,8 @@ export default function Footer() {
           <span>{footerData.status}</span>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 flex-wrap justify-center">
+          <a href="https://buildverse.anush.tech/" className="hover:text-accent transition-colors underline underline-offset-4">Explore Buildverse ↗</a>
           <span className="px-2 py-1 bg-bg-elevated rounded border border-border-default">
             build: {buildTime}
           </span>

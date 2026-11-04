@@ -103,11 +103,6 @@ export default function Hero() {
               LEETCODE <div className="w-1.5 h-1.5 rounded-full bg-[#0ea5e9] shadow-[0_0_12px_#0ea5e9] opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-300 shrink-0 animate-pulse" />
             </a>
           </motion.div>
-          <a href="https://buildverse.anush.tech/" data-cursor="link" className="mt-8 block max-w-md rounded-xl border border-border-default bg-bg-surface p-5 text-text-primary hover:border-accent transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-            <span className="block text-[10px] font-mono uppercase tracking-widest text-text-secondary mb-2">Same person. A different way to explore.</span>
-            <strong className="block text-base">Explore my 3D world ↗</strong>
-            <span className="block mt-2 text-sm text-text-secondary leading-relaxed">Have a little longer? Walk through Buildverse, my interactive portfolio city. You can return to this quick portfolio anytime.</span>
-          </a>
         </motion.div>
 
         {/* Right Column - Dual Brain Card */}

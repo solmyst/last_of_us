@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { projects, featuredProjectIds, labProjects } from "@/lib/data";
 import Image from "next/image";
-import { GitBranch, ExternalLink, Code2 } from "lucide-react";
+import { GitBranch, ExternalLink, Code2, ArrowUpRight, FlaskConical } from "lucide-react";
 
 const orderedProjects = [
   ...featuredProjectIds.flatMap(id => projects.filter(project => project.id === id)),
@@ -50,33 +50,7 @@ export default function Projects() {
         ))}
       </div>
 
-      <div className="mt-20">
-        <div className="flex items-center gap-4 mb-3">
-          <span className="font-mono text-sm tracking-widest text-accent uppercase">THE LAB</span>
-          <div className="h-[1px] w-24 bg-border-subtle" />
-        </div>
-        <p className="text-text-secondary mb-8 max-w-2xl">
-          More builds from my GitHub.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {labProjects.map(lab => (
-            <article key={lab.id} className="flex flex-col gap-3 bg-bg-surface/30 border border-border-subtle hover:border-border-default rounded-xl p-5 transition-colors">
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="font-bold text-text-primary">{lab.name}</h3>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-text-tertiary">{lab.status}</span>
-              </div>
-              <p className="text-sm text-text-primary">{lab.tagline}</p>
-              <p className="text-sm text-text-secondary">{lab.outcome}</p>
-              <p className="text-xs text-text-tertiary"><span className="font-mono uppercase">Limits:</span> {lab.limits}</p>
-              <p className="font-mono text-[11px] text-text-tertiary">{lab.stack.slice(0, 5).join(" · ")}</p>
-              <div className="mt-auto flex gap-4 text-sm">
-                <a href={lab.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-text-secondary hover:text-accent"><GitBranch size={14} /> Code</a>
-                {lab.links.live && <a href={lab.links.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-text-secondary hover:text-accent"><ExternalLink size={14} /> Live</a>}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
+      <Lab />
     </section>
   );
 }
@@ -320,5 +294,99 @@ function FeatureBox({ title, text, icon }: { title: string, text: string, icon: 
       </div>
       <p className="text-[13.5px] leading-relaxed text-text-secondary">{text}</p>
     </div>
+  );
+}
+
+function Lab() {
+  return (
+    <div className="mt-28">
+      <motion.div className="mb-10" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+        <div className="flex items-center gap-4 mb-4">
+          <span className="font-mono text-sm tracking-widest text-accent uppercase">02.B LAB</span>
+          <div className="h-[1px] w-24 bg-border-subtle" />
+        </div>
+        <h2 className="text-2xl md:text-4xl font-bold text-text-primary uppercase tracking-tight flex items-center gap-3">
+          The Lab <FlaskConical className="w-6 h-6 md:w-8 md:h-8 text-accent" />
+        </h2>
+        <p className="text-text-secondary mt-2 max-w-2xl">More builds from my GitHub.</p>
+      </motion.div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+        {labProjects.map((lab, i) => (
+          <LabCard key={lab.id} lab={lab} index={i} featured={i === 0} wide={i === labProjects.length - 1 && labProjects.length % 3 === 0} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// The first card spans two columns, so the last one fills the row it would leave half empty.
+function LabCard({ lab, index, featured, wide }: { lab: (typeof labProjects)[0]; index: number; featured: boolean; wide: boolean }) {
+  const href = lab.links.live ?? lab.links.github;
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.45, delay: (index % 3) * 0.08 }}
+      className={`relative group flex flex-col bg-bg-surface/40 border border-border-subtle hover:border-accent/40 rounded-3xl p-6 md:p-7 transition-all duration-300 hover:-translate-y-1 hover:bg-bg-surface/60 hover:shadow-2xl hover:shadow-accent/5 ${featured ? "md:col-span-2" : ""} ${wide ? "md:col-span-2 lg:col-span-3" : ""}`}
+    >
+      <div className="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-3xl pointer-events-none" />
+
+      <div className="relative z-10 flex items-center justify-between gap-3 mb-5">
+        <div className="flex items-center gap-3">
+          <span className="w-9 h-9 rounded-xl bg-bg-elevated/80 border border-border-subtle flex items-center justify-center font-mono text-xs text-accent">
+            L{String(index + 1).padStart(2, "0")}
+          </span>
+          <span
+            className={`px-2.5 py-1 rounded-md border text-[9px] font-mono uppercase tracking-widest inline-flex items-center gap-1.5 ${
+              lab.status === "live" ? "border-green/30 bg-green/10 text-green" : "border-border-subtle bg-bg-elevated/50 text-text-secondary"
+            }`}
+          >
+            <span className={`w-1 h-1 rounded-full ${lab.status === "live" ? "bg-green animate-pulse" : "bg-text-tertiary"}`} />
+            {lab.status === "live" ? "Production" : lab.status}
+          </span>
+        </div>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${lab.name}`}
+          className="w-9 h-9 rounded-full border border-border-subtle flex items-center justify-center text-text-tertiary group-hover:text-accent group-hover:border-accent/40 transition-colors"
+        >
+          <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </a>
+      </div>
+
+      <div className="relative z-10 flex flex-col flex-1">
+        <h3 className={`font-bold text-text-primary leading-tight ${featured ? "text-2xl md:text-3xl" : "text-xl"}`}>{lab.name}</h3>
+        <p className={`mt-2 text-text-secondary ${featured ? "text-base md:text-lg max-w-xl" : "text-sm"}`}>{lab.tagline}</p>
+        <p className={`mt-4 text-sm text-text-tertiary leading-relaxed ${featured ? "max-w-2xl" : "line-clamp-3"}`}>{lab.outcome}</p>
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          {lab.stack.slice(0, featured ? 6 : 3).map(tech => (
+            <span key={tech} className="px-2 py-1 rounded border border-border-subtle bg-bg-elevated/50 text-[9px] font-mono text-text-secondary uppercase tracking-wider">
+              {tech}
+            </span>
+          ))}
+          {lab.stack.length > (featured ? 6 : 3) && (
+            <span className="px-2 py-1 rounded border border-border-subtle bg-bg-elevated/50 text-[9px] font-mono text-text-tertiary">
+              +{lab.stack.length - (featured ? 6 : 3)}
+            </span>
+          )}
+        </div>
+
+        <div className="mt-auto pt-6 flex items-center gap-5 font-mono text-[11px] uppercase tracking-widest">
+          <a href={lab.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-text-secondary hover:text-accent transition-colors">
+            <GitBranch size={13} /> Source
+          </a>
+          {lab.links.live && (
+            <a href={lab.links.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-text-secondary hover:text-accent transition-colors">
+              <ExternalLink size={13} /> Live
+            </a>
+          )}
+        </div>
+      </div>
+    </motion.article>
   );
 }

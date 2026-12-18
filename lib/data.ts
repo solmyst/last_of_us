@@ -184,10 +184,10 @@ export const projects: Project[] = [
     number: "002",
     status: "pilot",
     name: "InterviewAce",
-    tagline: "Practice aloud. Turn feedback into your next better answer.",
-    userProblem: "Students and job seekers need more than a list of interview questions. They need realistic spoken practice, feedback grounded in their answers, and a way to act on that feedback.",
-    outcome: "A working voice-first coaching pilot: personalized interviews across six rounds, adaptive follow-ups, eight-dimension feedback, saved learning history, and spoken retry and transfer practice in Answer Lab.",
-    whatIBuilt: "A React and TypeScript interview workspace backed by an Express API and persistent SQLite. NVIDIA inference powers questions and reports, AssemblyAI transcribes answers, Sarvam voices the interviewer, and MediaPipe processes camera landmarks on-device. Ollama is an optional text-generation provider.",
+    tagline: "Interview practice for candidates. A structured first round for hiring teams.",
+    userProblem: "Candidates need realistic spoken practice and feedback they can act on. Hiring teams need a consistent first round that shows the evidence behind every answer, while people still make the decision.",
+    outcome: "One product, two sides. B2C: voice interviews with Maya across six rounds, adaptive follow-ups, eight-dimension feedback and spoken retries in Answer Lab. B2B: a hiring workspace where companies build a role from their job description and rubric, share private candidate links and review transcripts, quoted evidence and reviewer notes. Company accounts are in early access.",
+    whatIBuilt: "A React and TypeScript app on an Express API and SQLite, with practice and hiring kept in separate workspaces. NVIDIA inference powers questions and reports, AssemblyAI transcribes answers, Sarvam voices the interviewer, and MediaPipe reads camera landmarks on the device, so video is never recorded. Coding answers run against tests in five languages inside a bubblewrap sandbox with no network.",
     decisions: [
       {
         id: "ia-feedback-to-practice",
@@ -199,9 +199,21 @@ export const projects: Project[] = [
         chose: "A",
         because: "A score alone does not tell a candidate what to practice next. Answer Lab connects feedback to retry and transfer attempts while preserving original interview scores. Exact quote checks establish transcript provenance; they do not validate the model's interpretation.",
         wouldDoDifferently: "Validate coaching quality and learning outcomes with expert review before a broader public launch."
+      },
+      {
+        id: "ia-b2c-and-b2b",
+        date: "Dec 2026",
+        context: "product",
+        statement: "Take the practice product to hiring teams too",
+        optionA: { label: "B2C and B2B on one engine", why: "The same interviewer, transcripts and evidence serve a candidate practising and a company screening a role." },
+        optionB: { label: "Stay consumer-only", why: "A simpler product, but individual practice is a hard market to monetise." },
+        chose: "A",
+        because: "Companies already need a consistent first round, and the evidence model built for coaching is exactly what a reviewer needs. Practice and hiring stay in separate workspaces, and scores are framed as evidence for a human decision, never the decision itself.",
+        wouldDoDifferently: "Define the hiring pilot's success metric with the first company accounts before widening early access."
       }
     ],
-    stack: ["React", "TypeScript", "Express", "SQLite", "NVIDIA", "AssemblyAI", "Sarvam", "MediaPipe"],
+    stack: ["React", "TypeScript", "Express", "SQLite", "NVIDIA", "AssemblyAI", "Sarvam", "MediaPipe", "bubblewrap"],
+    image: "/projects/interviewace.jpg",
     links: {
       github: "https://github.com/solmyst/AI-Powered-Interview-Coaching",
       live: "https://anvaya.indiasouthcentral.cloudapp.azure.com/interviewace/",

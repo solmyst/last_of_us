@@ -56,7 +56,7 @@ export default function Projects() {
           <div className="h-[1px] w-24 bg-border-subtle" />
         </div>
         <p className="text-text-secondary mb-8 max-w-2xl">
-          More builds from my GitHub, each written from its own README, limits included.
+          More builds from my GitHub.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {labProjects.map(lab => (

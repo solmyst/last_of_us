@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { projects, featuredProjectIds } from "@/lib/data";
+import { projects, featuredProjectIds, labProjects } from "@/lib/data";
 import Image from "next/image";
 import { GitBranch, ExternalLink, Code2 } from "lucide-react";
 
@@ -48,6 +48,34 @@ export default function Projects() {
             index={i}
           />
         ))}
+      </div>
+
+      <div className="mt-20">
+        <div className="flex items-center gap-4 mb-3">
+          <span className="font-mono text-sm tracking-widest text-accent uppercase">THE LAB</span>
+          <div className="h-[1px] w-24 bg-border-subtle" />
+        </div>
+        <p className="text-text-secondary mb-8 max-w-2xl">
+          More builds from my GitHub, each written from its own README, limits included.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {labProjects.map(lab => (
+            <article key={lab.id} className="flex flex-col gap-3 bg-bg-surface/30 border border-border-subtle hover:border-border-default rounded-xl p-5 transition-colors">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="font-bold text-text-primary">{lab.name}</h3>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-text-tertiary">{lab.status}</span>
+              </div>
+              <p className="text-sm text-text-primary">{lab.tagline}</p>
+              <p className="text-sm text-text-secondary">{lab.outcome}</p>
+              <p className="text-xs text-text-tertiary"><span className="font-mono uppercase">Limits:</span> {lab.limits}</p>
+              <p className="font-mono text-[11px] text-text-tertiary">{lab.stack.slice(0, 5).join(" · ")}</p>
+              <div className="mt-auto flex gap-4 text-sm">
+                <a href={lab.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-text-secondary hover:text-accent"><GitBranch size={14} /> Code</a>
+                {lab.links.live && <a href={lab.links.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-text-secondary hover:text-accent"><ExternalLink size={14} /> Live</a>}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -2,7 +2,7 @@
 // All portfolio content lives here. Components just render this data.
 // Update here only — never hardcode content in JSX.
 
-export type ProjectStatus = "live" | "shipped" | "wip" | "academic";
+export type ProjectStatus = "live" | "shipped" | "wip" | "demo" | "academic";
 
 export interface Project {
   id: string;
@@ -63,7 +63,7 @@ export const projects: Project[] = [
   {
     id: "krate",
     number: "001",
-    status: "live",
+    status: "shipped",
     name: "krate",
     tagline: "A container runtime built from scratch in Go.",
     userProblem: "Docker abstracts everything, but understanding containerization requires diving into Linux primitives. Developers need a clear, minimal implementation of namespaces, cgroups, and overlay FS to understand container runtimes without the bloat.",
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     decisions: [
       {
         id: "krate-go-vs-rust",
-        date: "March 2025",
+        date: "Apr 2026",
         context: "architecture",
         statement: "Go vs. Rust for container runtime from scratch",
         optionA: { label: "Go", why: "Better compatibility with Kubernetes ecosystems, faster prototyping, and native support for system calls via standard library package `syscall`." },
@@ -101,7 +101,7 @@ export const projects: Project[] = [
     decisions: [
       {
         id: "ia-local-llm",
-        date: "Feb 2025",
+        date: "Aug 2025",
         context: "architecture",
         statement: "Local Ollama vs. OpenAI API for analysis",
         optionA: { label: "Local Ollama", why: "Zero cost per session, maximum privacy for user data." },
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     decisions: [
       {
         id: "rt-backend-choice",
-        date: "Jan 2025",
+        date: "Jul 2025",
         context: "build",
         statement: "Python/Flask vs. Node.js for the tailoring engine",
         optionA: { label: "Python/Flask", why: "Rich NLP ecosystem (spaCy, Transformers) and easy model integration." },
@@ -161,7 +161,7 @@ export const projects: Project[] = [
     decisions: [
       {
         id: "mf-local-vs-cloud",
-        date: "Dec 2024",
+        date: "Mar 2025",
         context: "architecture",
         statement: "Ollama vs. OpenAI Vision",
         optionA: { label: "Local Ollama", why: "Zero cost, private, works offline." },
@@ -191,7 +191,7 @@ export const projects: Project[] = [
     decisions: [
       {
         id: "f1-electron-vs-web",
-        date: "Nov 2024",
+        date: "Jan 2025",
         context: "architecture",
         statement: "Electron vs. Standard Web App",
         optionA: { label: "Electron Native", why: "Allows 'Always-on-Top' widgets and frameless windows." },
@@ -250,7 +250,7 @@ export const projects: Project[] = [
     decisions: [
       {
         id: "sa-p5js",
-        date: "Aug 2024",
+        date: "Nov 2024",
         context: "build",
         statement: "p5.js vs. Vanilla Canvas API",
         optionA: { label: "p5.js", why: "Excellent abstractions for particle math and easy input handling." },
@@ -271,7 +271,7 @@ export const projects: Project[] = [
   {
     id: "ascii-camera",
     number: "008",
-    status: "live",
+    status: "demo",
     name: "ASCII Video Filter",
     tagline: "The world through a developer's eyes.",
     userProblem: "Boring video feeds. I wanted to turn reality into code in real-time.",
@@ -280,7 +280,7 @@ export const projects: Project[] = [
     decisions: [
       {
         id: "ac-ts-choice",
-        date: "July 2024",
+        date: "Oct 2024",
         context: "build",
         statement: "TypeScript vs. JavaScript",
         optionA: { label: "TypeScript", why: "Type safety for complex pixel buffer manipulations." },
@@ -301,16 +301,15 @@ export const projects: Project[] = [
 ];
 
 // ─── STANDALONE DECISIONS LOG ─────────────────────────────────────────────────
+// Sorted newest-first
 
 export const decisionsLog: Decision[] = [
-  projects[0].decisions[0], // krate: Go vs Rust
-  projects[1].decisions[0], // Interview: local vs cloud
-  projects[2].decisions[0], // Resume: Python vs Node
-  projects[3].decisions[0], // MemeForge: local vs cloud
-  projects[4].decisions[0], // F1: Electron vs Web
+  projects[0].decisions[0], // krate: Go vs Rust — Apr 2026
+  projects[1].decisions[0], // Interview: local vs cloud — Aug 2025
+  projects[2].decisions[0], // Resume: Python vs Node — Jul 2025
   {
     id: "global-state-management",
-    date: "Feb 2025",
+    date: "May 2025",
     context: "architecture",
     statement: "Context API vs. Zustand for Global State",
     optionA: { label: "React Context API", why: "No extra dependencies, built-in to React core." },
@@ -319,9 +318,10 @@ export const decisionsLog: Decision[] = [
     because: "For complex apps like the AI Interview Coach, managing state transitions (listening, processing, speaking) with Context led to unnecessary re-renders of the entire UI. Zustand's selector-based approach kept the 60FPS requirement intact.",
     wouldDoDifferently: "Use a more structured state machine (like XState) for the interview flow to handle edge cases in voice interruption better."
   },
+  projects[3].decisions[0], // MemeForge: local vs cloud — Mar 2025
   {
     id: "ui-styling-strategy",
-    date: "Jan 2025",
+    date: "Feb 2025",
     context: "build",
     statement: "Tailwind CSS vs. Styled Components",
     optionA: { label: "Tailwind CSS", why: "Rapid prototyping, zero runtime overhead, consistent design tokens." },
@@ -329,10 +329,11 @@ export const decisionsLog: Decision[] = [
     chose: "A",
     because: "Iterative design is key for my projects. Tailwind allowed me to tweak high-fidelity Bento layouts in real-time without context-switching to CSS files. The production bundle size wins were also significant.",
     wouldDoDifferently: "Establish a more rigid set of design tokens earlier to avoid 'utility bloat' in the JSX."
-  }
+  },
+  projects[4].decisions[0], // F1: Electron vs Web — Jan 2025
 ];
 
-export const featuredProjectIds = ["interview-ace", "resume-tailor"];
+export const featuredProjectIds = ["krate", "interview-ace", "resume-tailor"];
 
 export const experienceIntro = "Four product internships at Park+, with increasing ownership across motor insurance, automotive discovery, and consumer trust.";
 
@@ -445,13 +446,70 @@ export const skillGroups: SkillGroup[] = [
 
 export const proofStats = [
   { value: "4", label: "Product Internships" },
-  { value: "7×", label: "Motor Insurance DAU" },
-  { value: "12×", label: "Daily Policy Sales" },
+  { value: "7x", label: "Motor Insurance DAU" },
+  { value: "12x", label: "Daily Policy Sales" },
   { value: "10+", label: "Projects Built" },
   { value: "500+", label: "DSA Problems Solved" },
 ];
 
-export const proofAttribution = "Motor Insurance results achieved as part of the Park+ core team: 2K → 14K DAU and 5 → 60 daily policy sales in eight weeks.";
+export const proofAttribution = "Motor Insurance results achieved as part of the Park+ core team: 2K to 14K DAU and 5 to 60 daily policy sales in eight weeks.";
+
+// ─── CASE STUDIES (PM PROOF) ──────────────────────────────────────────────────
+
+export interface CaseStudy {
+  id: string;
+  title: string;
+  company: string;
+  period: string;
+  problem: string;
+  whatIDid: string;
+  result: string;
+  metrics: { value: string; label: string }[];
+}
+
+export const caseStudies: CaseStudy[] = [
+  {
+    id: "phonebook",
+    title: "Phonebook — Trust-Based Discovery",
+    company: "Park+",
+    period: "Jun–Aug 2024",
+    problem: "Users lacked confidence in dealer and vehicle recommendations, limiting conversions in the test-drive journey. Trust was the bottleneck.",
+    whatIDid: "Proposed and launched Phonebook — a feature that synced user contacts and surfaced trusted connections who owned a car or had taken a test drive through Park+. Built prototypes and collaborated on the contact-sync infrastructure and matching logic.",
+    result: "Scaled to 4,000+ DAU by matching 1Cr+ user contacts against the Park+ network, turning personal trust into a product lever for discovery.",
+    metrics: [
+      { value: "4K+", label: "Daily Active Users" },
+      { value: "1Cr+", label: "Contacts Synced" },
+    ],
+  },
+  {
+    id: "whatsapp-reengagement",
+    title: "WhatsApp Re-Engagement Channel",
+    company: "Park+",
+    period: "Jun–Aug 2025",
+    problem: "High-intent users were dropping off after viewing insurance quotes. The existing push-notification and in-app channels had low reactivation rates for users whose policies were nearing expiry.",
+    whatIDid: "Pitched and launched a WhatsApp re-engagement channel. Segmented users based on policy-expiry behaviour and designed targeted message sequences. Coordinated with engineering on delivery infrastructure.",
+    result: "Delivered 49K+ targeted messages that generated 3K+ app opens (~6% open rate), reactivating high-intent users and contributing to the funnel that grew daily policy sales from 5 to 60.",
+    metrics: [
+      { value: "49K+", label: "Messages Sent" },
+      { value: "3K+", label: "App Opens" },
+      { value: "~6%", label: "Open Rate" },
+    ],
+  },
+  {
+    id: "test-drive-funnel",
+    title: "Test-Drive Booking Funnel Redesign",
+    company: "Park+",
+    period: "Jan–Mar 2025",
+    problem: "Daily test-drive bookings were plateauing at 50, with significant friction in the booking and lead management funnel.",
+    whatIDid: "Analysed friction points across the test-drive booking flow. Defined user flows and feature specifications for Dealer Reviews and Test Drive Reviews in collaboration with product, design, and engineering teams.",
+    result: "Daily bookings grew from 50 to 100+ (2x). The review ecosystem generated 150+ reviews in the first week and scaled to 200+ dealer reviews and 250+ vehicle reviews daily.",
+    metrics: [
+      { value: "2x", label: "Daily Bookings" },
+      { value: "200+", label: "Dealer Reviews/Day" },
+      { value: "250+", label: "Vehicle Reviews/Day" },
+    ],
+  },
+];
 
 // ─── CURRENTLY BLOCK ─────────────────────────────────────────────────────────
 
@@ -494,33 +552,38 @@ export const personal = {
 
 export const timeline = [
   {
-    year: "2025",
-    title: "AI products, built end to end",
-    description: "Built AI Interview Coach for local-first practice and AI Resume Tailor for ATS alignment, job-description-based optimization, and semantic matching."
+    year: "Now",
+    title: "Building and interviewing",
+    description: "Shipping krate (container runtime in Go), deepening system design, and actively looking for product roles where I can own outcomes end to end."
+  },
+  {
+    year: "2026",
+    title: "krate — container runtime from scratch",
+    description: "Built a Linux container runtime in Go with namespaces, cgroups v2, and overlay FS. REST API daemon and real-time web dashboard for container lifecycle management."
   },
   {
     year: "2025",
-    title: "Motor Insurance @ Park+",
-    description: "Part of the core team that grew DAU from 2,000 to 14,000 and daily policy sales from 5 to 60 in eight weeks. Connected customer research, funnel improvements, and re-engagement."
+    title: "Motor Insurance & AI products @ Park+",
+    description: "Part of the core team that grew Motor Insurance from 2K to 14K DAU (7x) and daily policy sales from 5 to 60 (12x) in eight weeks. Built AI Interview Coach and AI Resume Tailor end to end."
   },
   {
     year: "2024",
     title: "Discovery, trust & growth @ Park+",
-    description: "Helped double daily test-drive bookings, built the review ecosystem with cross-functional teams, and launched Phonebook, scaling it to 4,000+ DAU."
+    description: "Doubled daily test-drive bookings, built the review ecosystem, and launched Phonebook (4,000+ DAU, 1Cr+ contacts synced)."
   },
   {
-    year: "August 2023 - April 2027",
+    year: "2023–2027",
     title: "B.Tech, CS (AI & ML)",
-    description: "JECRC University, Xebia Specialization. Building technical depth in data structures, system design, full-stack development, and AI integration."
+    description: "JECRC University, Xebia Specialization. Building depth in data structures, system design, full-stack development, and AI integration."
   }
 ];
 
 // ─── NEW CENTRALIZED DATA ───────────────────────────────────────────────────
 
 export const heroData = {
-  roles: ["PRODUCT MANAGER", "FULL-STACK BUILDER"],
+  roles: ["PRODUCT MANAGER", "BUILDER"],
   tagline: "Thinks in funnels. Builds in code. Measures in outcomes.",
-  description: "Four product internships at Park+. Increasing ownership across insurance, automotive discovery, and consumer trust. I connect user research and product decisions with the technical depth to build and ship.",
+  description: "Four product internships at Park+, with increasing ownership across insurance, automotive discovery, and consumer trust. I connect user research and product decisions with the technical depth to build and ship.",
 };
 
 export const dualIdentityData = {
@@ -582,25 +645,9 @@ export const dualBrainData = {
 export const loadingScreenData = {
   lines: [
     { delay: 0, dur: 0, type: 'spacer' },
-    { delay: 100, dur: 400, prefix: 'SYS', cls: 'text-white/20', text: 'initializing runtime environment...' },
-    { delay: 560, dur: 280, prefix: 'OK', cls: 'text-emerald-400', text: 'product thinking · engineering depth' },
-    { delay: 900, dur: 0, type: 'spacer' },
-    { delay: 950, dur: 340, prefix: 'LOAD', cls: 'text-white/20', text: 'reading subject profile...' },
-    { delay: 1340, dur: 220, prefix: 'FIELD', cls: 'text-white/50', text: `name           anush gupta` },
-    { delay: 1600, dur: 220, prefix: 'FIELD', cls: 'text-white/50', text: `alias          sol / solmyst` },
-    { delay: 1860, dur: 220, prefix: 'FIELD', cls: 'text-white/50', text: `degree         b.tech cse — graduating 2027` },
-    { delay: 2120, dur: 220, prefix: 'FIELD', cls: 'text-white/50', text: 'location       india' },
-    { delay: 2380, dur: 0, type: 'spacer' },
-    { delay: 2440, dur: 300, prefix: 'SCAN', cls: 'text-white/20', text: 'detecting active modes...' },
-    { delay: 2780, dur: 160, prefix: 'MODE', cls: 'text-indigo-400', text: 'engineering    python · next.js · llm integration', tag: 'ENG' },
-    { delay: 2980, dur: 160, prefix: 'MODE', cls: 'text-cyan-400', text: 'product        prd writing · user flows · decisions', tag: 'PM' },
-    { delay: 3180, dur: 0, type: 'spacer' },
-    { delay: 3240, dur: 280, prefix: 'CHECK', cls: 'text-white/20', text: 'verifying shipped work...' },
-    { delay: 3560, dur: 140, prefix: 'OK', cls: 'text-emerald-400', text: '4 internships  increasing product ownership' },
-    { delay: 3740, dur: 140, prefix: 'OK', cls: 'text-emerald-400', text: '10+ projects   built end-to-end' },
-    { delay: 3920, dur: 140, prefix: 'WARN', cls: 'text-amber-500', text: 'internship     socket: open — accepting connections' },
-    { delay: 4100, dur: 0, type: 'spacer' },
-    { delay: 4180, dur: 320, prefix: 'BOOT', cls: 'text-white/80', text: 'all systems nominal. launching portfolio...' },
+    { delay: 80, dur: 200, prefix: 'SYS', cls: 'text-white/20', text: 'initializing...' },
+    { delay: 300, dur: 160, prefix: 'OK', cls: 'text-emerald-400', text: 'product manager · builder' },
+    { delay: 500, dur: 120, prefix: 'BOOT', cls: 'text-white/80', text: 'launching portfolio...' },
   ]
 };
 
@@ -626,6 +673,5 @@ export const easterEggData = {
 
 export const footerData = {
   location: "Jaipur, RJ",
-  status: "SHINE",
-  lighthouseScore: "20.08"
+  status: "BUILDING",
 };

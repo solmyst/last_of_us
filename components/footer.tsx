@@ -20,13 +20,9 @@ export default function Footer() {
           <span>{footerData.status}</span>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 flex-wrap justify-center">
           <span className="px-2 py-1 bg-bg-elevated rounded border border-border-default">
             build: {buildTime}
-          </span>
-          <span className="px-2 py-1 bg-green/10 text-green rounded border border-green/30 flex items-center gap-1.5" title="Lighthouse Performance Score">
-            <span className="w-1.5 h-1.5 rounded-full bg-green animate-pulse" />
-            {footerData.lighthouseScore}
           </span>
         </div>
       </div>

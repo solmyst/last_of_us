@@ -2,7 +2,7 @@
 // All portfolio content lives here. Components just render this data.
 // Update here only — never hardcode content in JSX.
 
-export type ProjectStatus = "live" | "shipped" | "wip" | "demo" | "academic";
+export type ProjectStatus = "live" | "shipped" | "wip" | "academic" | "pilot" | "demo";
 
 export interface Project {
   id: string;
@@ -57,6 +57,96 @@ export interface Experience {
   tech: string[];
 }
 
+// ─── THE LAB ────────────────────────────────────────────────────────────────
+// Builds from my GitHub that sit outside the nine case studies. Every line below is taken
+// from the repository's own README, including what each one does not do.
+export interface LabProject {
+  id: string;
+  name: string;
+  tagline: string;
+  status: "live" | "prototype" | "private" | "open source";
+  idea: string;
+  outcome: string;
+  whatIBuilt: string;
+  limits: string;
+  stack: string[];
+  links: { live?: string; github: string };
+}
+export const labProjects: LabProject[] = [
+  {
+    id: "daykit",
+    name: "Daykit",
+    tagline: "56 private browser tools. No uploads, no sign-up.",
+    status: "live",
+    idea: "Everyday jobs like merging a PDF or compressing an image should not need an account or a server that sees your files.",
+    outcome: "56 working tools, including a full PDF editor with signing, across PDF, image, text, developer, calculators, productivity and media. It installs as an offline-capable web app, and the main bundle is about 81 KB gzipped.",
+    whatIBuilt: "Files stay in browser memory, PDF work runs in a Web Worker, and the text, encoding and audio engines are pure and tested. Tests, a dependency audit and a deploy run on every push to main.",
+    limits: "File tasks are capped at 50 MB. Numeric tools use JavaScript floating point, so they are everyday utilities, not accounting software.",
+    stack: ["React", "Vite", "Web Workers", "Web Crypto", "PWA", "GitHub Actions"],
+    links: { live: "https://daykit.anush.tech/", github: "https://github.com/solmyst/Daykit" },
+  },
+  {
+    id: "meetingport",
+    name: "Meetingport",
+    tagline: "Do an anime hand sign on camera and vanish from the call.",
+    status: "open source",
+    idea: "Video calls show whatever the webcam sees. Meetingport sits between the webcam and the call: make a hand sign, an effect plays, and the meeting sees your empty room instead.",
+    outcome: "A working local app for Google Meet, Zoom and Teams through a virtual camera. Seven gestures, including Instant Transmission, Shadow Clone and a snap that also mutes the mic. 130 automated tests run in CI.",
+    whatIBuilt: "MediaPipe segmentation and hand landmarks feed a plain-Python gesture classifier and state machine that tests drive without a camera. The empty room is learned only from frames where you do not cover a pixel. Effects are a function of time, so reappearing plays them backwards.",
+    limits: "Needs OBS Virtual Camera (or v4l2loopback on Linux) and Python 3.10–3.12. Gesture reliability depends on lighting and framing.",
+    stack: ["Python", "MediaPipe", "OpenCV", "NumPy", "pyvirtualcam", "pytest", "GitHub Actions"],
+    links: { github: "https://github.com/solmyst/Meetingport" },
+  },
+  {
+    id: "chat-analyzer",
+    name: "AI Chat Analyzer",
+    tagline: "Your WhatsApp chat, analysed and Wrapped. Locally.",
+    status: "open source",
+    idea: "Local-first conversation intelligence with no accounts and no cloud. Upload a WhatsApp export and see who talks to whom, about what, and how that changed.",
+    outcome: "Parser, analytics, relationship graph, topics and timeline, 12 AI report modes, Ask AI and a Spotify-Wrapped style story. 133 backend tests.",
+    whatIBuilt: "A FastAPI and SQLite backend with a WhatsApp parser, a networkx relationship graph and VADER sentiment. The Wrapped story is computed from real numbers, not invented by the model. AI runs on the Gemini free tier or a copy-paste prompt.",
+    limits: "WhatsApp exports have no reply metadata, so replies are inferred from message order. Local only, with no hosted demo.",
+    stack: ["Python", "FastAPI", "SQLite", "networkx", "VADER", "Gemini", "Next.js", "Recharts"],
+    links: { github: "https://github.com/solmyst/ai_chat" },
+  },
+  {
+    id: "truthgraph",
+    name: "TruthGraph AI",
+    tagline: "Not just an answer: why you should trust it.",
+    status: "open source",
+    idea: "TruthGraph extracts the factual claims in a text, finds evidence, and explains exactly how each trust score was computed. Most AI systems give answers; this one says why you should trust it.",
+    outcome: "A claim verification engine with streaming results, URL and PDF input, four citation formats, a history dashboard and 25 offline tests. It runs free, with a mock or a local Ollama model.",
+    whatIBuilt: "A pipeline of claim extraction, Wikipedia evidence retrieval, stance judging and an explainable trust score. The score is deterministic: 30% source credibility, 35% agreement, 15% quantity, 20% no contradiction. Hybrid retrieval fuses BM25, MiniLM embeddings and a source-trust prior, and a graph-based fake-news classifier ships alongside.",
+    limits: "The default mock judge uses honest heuristics with low confidence. There is no hosted demo yet.",
+    stack: ["Python", "FastAPI", "Graph neural networks", "Sentence embeddings", "BM25", "SQLite", "Ollama", "Docker", "TypeScript"],
+    links: { github: "https://github.com/solmyst/TruthGraph-AI-" },
+  },
+  {
+    id: "context-os",
+    name: "Context OS",
+    tagline: "A private memory for your work and career.",
+    status: "open source",
+    idea: "Work context gets lost, so Context OS keeps original sources, structured memory and curated context packs distinct. Nothing is invented: verified claims need an outcome and a source.",
+    outcome: "Projects with tasks, decisions, risks, meetings and evidence; a memory inbox with accept, correct and supersede; context packs exported as Markdown or JSON; verified career evidence for resumes.",
+    whatIBuilt: "Every record belongs to one project, and ownership is checked on every read and write. Updates use version-checked atomic writes with an activity trail. Tokens are random 256-bit secrets stored only as digests.",
+    limits: "No generative provider, embeddings or backup restore in this release. The hosted app needs the owner's sign-in.",
+    stack: ["TypeScript", "Drizzle ORM", "D1 (SQLite)", "MCP"],
+    links: { github: "https://github.com/solmyst/Context_os" },
+  },
+  {
+    id: "synapse",
+    name: "Synapse Company Brain",
+    tagline: "A company's memory: who decided what, and why.",
+    status: "prototype",
+    idea: "When people change roles, the reasoning behind their work leaves with them. Synapse explores keeping that context: decisions, owners and dependencies.",
+    outcome: "A working browser prototype and a researched production blueprint: knowledge map, an Ask-the-brain that cites sources or abstains, human review, decision memory, handover and approval flows, and simulated access roles.",
+    whatIBuilt: "Deterministic retrieval with source references and abstention, a review step where an author cannot approve their own update, and five simulated roles with audit views. No build step and no dependencies.",
+    limits: "No live model, connector or real authentication, and the sample data is fictional. The role switcher is a demo, not a security boundary.",
+    stack: ["JavaScript (ES modules)", "localStorage", "Node test runner"],
+    links: { github: "https://github.com/solmyst/Ai-brain" },
+  },
+];
+
 // ─── PROJECTS ───────────────────────────────────────────────────────────────
 
 export const projects: Project[] = [
@@ -67,7 +157,7 @@ export const projects: Project[] = [
     name: "krate",
     tagline: "A container runtime built from scratch in Go.",
     userProblem: "Docker abstracts everything, but understanding containerization requires diving into Linux primitives. Developers need a clear, minimal implementation of namespaces, cgroups, and overlay FS to understand container runtimes without the bloat.",
-    outcome: "Successfully implemented process isolation (UTS/PID/NS/NET), resource limiting (cgroups v2), and copy-on-write filesystem (OverlayFS) with a Web Dashboard running at 60 FPS under a custom Go HTTP daemon.",
+    outcome: "Successfully implemented process isolation (UTS/PID/NS/NET), resource limiting (cgroups v2), and copy-on-write filesystem (OverlayFS) with a web dashboard served by a custom Go HTTP daemon.",
     whatIBuilt: "Written in Go, utilizing raw system calls (clone, pivot_root, mount, unshare). Built a CLI with Cobra, a REST API with Gin, and a minimal Web UI dashboard for monitoring container memory and CPU usage in real-time.",
     decisions: [
       {
@@ -92,30 +182,41 @@ export const projects: Project[] = [
   {
     id: "interview-ace",
     number: "002",
-    status: "live",
-    name: "AI Interview Coach",
-    tagline: "Local-first AI for anxiety-free interview prep.",
-    userProblem: "Interview prep is either passive (reading) or expensive (mock interviews). Users need a low-pressure way to practice real-time speech and get instant feedback without cloud latency or cost.",
-    outcome: "Built a local-first mock interview tool with a complete recording, AI analysis, and critique flow. Chose local inference so personal recordings stay on the user's device.",
-    whatIBuilt: "Designed the end-to-end interview practice experience, from recording a response to reviewing AI-generated feedback, with Ollama powering local inference.",
+    status: "pilot",
+    name: "InterviewAce",
+    tagline: "Interview practice for candidates. A structured first round for hiring teams.",
+    userProblem: "Candidates need realistic spoken practice and feedback they can act on. Hiring teams need a consistent first round that shows the evidence behind every answer, while people still make the decision.",
+    outcome: "One product, two sides. B2C: voice interviews with Maya across six rounds, adaptive follow-ups, eight-dimension feedback and spoken retries in Answer Lab. B2B: a hiring workspace where companies build a role from their job description and rubric, share private candidate links and review transcripts, quoted evidence and reviewer notes. Company accounts are in early access.",
+    whatIBuilt: "A React and TypeScript app on an Express API and SQLite, with practice and hiring kept in separate workspaces. NVIDIA inference powers questions and reports, AssemblyAI transcribes answers, Sarvam voices the interviewer, and MediaPipe reads camera landmarks on the device, so video is never recorded. Coding answers run against tests in five languages inside a bubblewrap sandbox with no network.",
     decisions: [
       {
-        id: "ia-local-llm",
-        date: "Aug 2025",
-        context: "architecture",
-        statement: "Local Ollama vs. OpenAI API for analysis",
-        optionA: { label: "Local Ollama", why: "Zero cost per session, maximum privacy for user data." },
-        optionB: { label: "OpenAI GPT-4o", why: "Higher quality reasoning and better instruction following." },
+        id: "ia-feedback-to-practice",
+        date: "Oct 2026",
+        context: "product",
+        statement: "Turn a feedback report into a focused practice loop",
+        optionA: { label: "Answer Lab", why: "Use transcript evidence, fixed checkpoints, spoken retries, and changed scenarios to make feedback actionable." },
+        optionB: { label: "Report only", why: "Simpler to ship, but leaves the candidate to translate critique into practice." },
         chose: "A",
-        because: "Privacy is paramount for interview prep. Users are more honest when they know their practice sessions aren't being sent to a cloud server. Local Llama-3.1-8B is fast enough for real-time coaching.",
-        wouldDoDifferently: "Optimize the MediaPipe initialization as it currently blocks the main thread for ~1.2s on startup."
+        because: "A score alone does not tell a candidate what to practice next. Answer Lab connects feedback to retry and transfer attempts while preserving original interview scores. Exact quote checks establish transcript provenance; they do not validate the model's interpretation.",
+        wouldDoDifferently: "Validate coaching quality and learning outcomes with expert review before a broader public launch."
+      },
+      {
+        id: "ia-b2c-and-b2b",
+        date: "Dec 2026",
+        context: "product",
+        statement: "Take the practice product to hiring teams too",
+        optionA: { label: "B2C and B2B on one engine", why: "The same interviewer, transcripts and evidence serve a candidate practising and a company screening a role." },
+        optionB: { label: "Stay consumer-only", why: "A simpler product, but individual practice is a hard market to monetise." },
+        chose: "A",
+        because: "Companies already need a consistent first round, and the evidence model built for coaching is exactly what a reviewer needs. Practice and hiring stay in separate workspaces, and scores are framed as evidence for a human decision, never the decision itself.",
+        wouldDoDifferently: "Define the hiring pilot's success metric with the first company accounts before widening early access."
       }
     ],
-    stack: ["React", "TypeScript", "Ollama", "MediaPipe", "Web Speech API", "Tailwind CSS"],
-    image: "/projects/Interview-practice.png",
+    stack: ["React", "TypeScript", "Express", "SQLite", "NVIDIA", "AssemblyAI", "Sarvam", "MediaPipe", "bubblewrap"],
+    image: "/projects/interviewace.jpg",
     links: {
       github: "https://github.com/solmyst/AI-Powered-Interview-Coaching",
-      live: "https://solmyst.github.io/AI-Powered-Interview-Coaching/",
+      live: "https://anvaya.indiasouthcentral.cloudapp.azure.com/interviewace/",
     },
     featured: true,
   },
@@ -298,15 +399,42 @@ export const projects: Project[] = [
     },
     featured: false,
   },
+  {
+    id: "relay-voice",
+    number: "009",
+    status: "demo",
+    name: "Relay Voice",
+    tagline: "Better conversations. Clearer next steps.",
+    userProblem: "Teams exploring AI calling need to test a real conversation and inspect what happened afterward, before connecting phone lines or automating customer actions.",
+    outcome: "A single-workspace browser voice demo with English, Hindi, and Hinglish conversations, automatic interruption, session memory, saved transcripts, operator-reviewed follow-up tasks, four demo flows and time-limited trial workspaces. An optional telephone bridge exists but has not yet carried a real call; CRM and calendar actions stay disabled.",
+    whatIBuilt: "A FastAPI workspace with SQLite persistence, agent and contact management, a call studio, and history. Gnani provides streaming speech with a distinct voice per agent, Groq Qwen drives conversation with a Gemini fallback behind a circuit breaker, and Silero detects interruptions. Structured request review ties extracted preferences to customer transcript evidence.",
+    decisions: [
+      {
+        id: "relay-review-before-action",
+        date: "Oct 2026",
+        context: "scope",
+        statement: "Validate conversations before enabling external actions",
+        optionA: { label: "Browser voice + operator review", why: "Inspect transcript evidence and corrections before saving a workspace-local lead or task." },
+        optionB: { label: "Telephone and CRM automation", why: "A broader workflow, with additional integration and operational requirements." },
+        chose: "A",
+        because: "The demo separates conversational quality from external execution. Operators can review evidence, correct details, and assign follow-ups without implying a phone call, calendar booking, or CRM update occurred.",
+        wouldDoDifferently: "Validate one pilot workflow and its measurable outcome before expanding into multi-tenant SaaS or telephony."
+      }
+    ],
+    stack: ["Python", "FastAPI", "SQLite", "JavaScript", "Gnani", "Groq", "Gemini", "Silero VAD"],
+    image: "/projects/relay-voice.png",
+    links: { github: "https://github.com/solmyst/calling-sas", live: "https://solmyst.github.io/calling-sas/" },
+    featured: true,
+  },
 ];
 
 // ─── STANDALONE DECISIONS LOG ─────────────────────────────────────────────────
 // Sorted newest-first
 
+const firstDecision = (id: string) => projects.find(project => project.id === id)?.decisions.slice(0, 1) ?? [];
+
 export const decisionsLog: Decision[] = [
-  projects[0].decisions[0], // krate: Go vs Rust — Apr 2026
-  projects[1].decisions[0], // Interview: local vs cloud — Aug 2025
-  projects[2].decisions[0], // Resume: Python vs Node — Jul 2025
+  ...["interview-ace", "relay-voice", "krate", "resume-tailor"].flatMap(firstDecision),
   {
     id: "global-state-management",
     date: "May 2025",
@@ -318,7 +446,7 @@ export const decisionsLog: Decision[] = [
     because: "For complex apps like the AI Interview Coach, managing state transitions (listening, processing, speaking) with Context led to unnecessary re-renders of the entire UI. Zustand's selector-based approach kept the 60FPS requirement intact.",
     wouldDoDifferently: "Use a more structured state machine (like XState) for the interview flow to handle edge cases in voice interruption better."
   },
-  projects[3].decisions[0], // MemeForge: local vs cloud — Mar 2025
+  ...firstDecision("memeforge"),
   {
     id: "ui-styling-strategy",
     date: "Feb 2025",
@@ -330,10 +458,10 @@ export const decisionsLog: Decision[] = [
     because: "Iterative design is key for my projects. Tailwind allowed me to tweak high-fidelity Bento layouts in real-time without context-switching to CSS files. The production bundle size wins were also significant.",
     wouldDoDifferently: "Establish a more rigid set of design tokens earlier to avoid 'utility bloat' in the JSX."
   },
-  projects[4].decisions[0], // F1: Electron vs Web — Jan 2025
+  ...firstDecision("f1-dashboard"),
 ];
 
-export const featuredProjectIds = ["krate", "interview-ace", "resume-tailor"];
+export const featuredProjectIds = ["interview-ace", "relay-voice", "krate", "resume-tailor"];
 
 export const experienceIntro = "Four product internships at Park+, with increasing ownership across motor insurance, automotive discovery, and consumer trust.";
 
@@ -514,7 +642,7 @@ export const caseStudies: CaseStudy[] = [
 // ─── CURRENTLY BLOCK ─────────────────────────────────────────────────────────
 
 export const currently = {
-  building: "This Portfolio — focusing on Bento aesthetics and performance",
+  building: "InterviewAce, Relay Voice and Meetingport",
   learning: "System design at scale, Advanced Go patterns, LLM Agents",
   reading: "Inspired by Marty Cagan and Clean Architecture",
   listening: "Lofi Beats for deep work",
@@ -555,6 +683,11 @@ export const timeline = [
     year: "Now",
     title: "Building and interviewing",
     description: "Shipping krate (container runtime in Go), deepening system design, and actively looking for product roles where I can own outcomes end to end."
+  },
+  {
+    year: "2026",
+    title: "From practice to conversation",
+    description: "Evolved InterviewAce into a voice-first coaching pilot with Answer Lab. Built Relay Voice, a browser voice demo with interruption, session memory, and operator-reviewed follow-ups."
   },
   {
     year: "2026",

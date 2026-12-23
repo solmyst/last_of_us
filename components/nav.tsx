@@ -70,7 +70,7 @@ export default function Nav() {
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-5">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -81,6 +81,7 @@ export default function Nav() {
                 {link.label}
               </a>
             ))}
+            <a href="https://buildverse.anush.tech/" className="text-[13px] font-medium text-text-secondary hover:text-text-primary transition-colors">3D world ↗</a>
           </nav>
 
           {/* Action Buttons */}
@@ -154,6 +155,7 @@ export default function Nav() {
                 </motion.a>
               ))}
 
+              <a href="https://buildverse.anush.tech/" className="text-2xl font-bold text-text-primary hover:text-accent">Explore my 3D world ↗</a>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}

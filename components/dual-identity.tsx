@@ -2,23 +2,22 @@
 
 import { motion } from "framer-motion";
 import { ArrowLeftRight } from "lucide-react";
-import { fadeUp } from "@/lib/animations";
 import { dualIdentityData } from "@/lib/data";
 
 export default function DualIdentity() {
   const { title, subtitle, engineer, product } = dualIdentityData;
 
   return (
-    <section id="thinking" className="py-24 max-w-7xl mx-auto px-6 relative z-10">
+    <section id="thinking" className="py-16 md:py-24 max-w-7xl mx-auto px-6 relative z-10">
       <motion.div
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-10%" }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="text-center mb-16"
       >
         <h2 className="text-sm font-mono text-text-tertiary uppercase tracking-widest mb-4">{title}</h2>
-        <p className="text-2xl md:text-3xl text-text-secondary">{subtitle}</p>
+        <p className="text-2xl md:text-4xl font-bold tracking-tight text-text-primary">{subtitle}</p>
       </motion.div>
 
       <div className="flex flex-col md:flex-row items-stretch justify-center gap-6 max-w-5xl mx-auto relative">
@@ -47,9 +46,9 @@ export default function DualIdentity() {
             </ul>
           </div>
 
-          <div className="font-mono text-[13px] text-text-tertiary border-t border-border-subtle pt-6">
-            <p className="mb-2"><strong className="text-text-secondary font-medium">Stack:</strong> {engineer.stack}</p>
-            <p><strong className="text-text-secondary font-medium">Currently learning:</strong> {engineer.learning}</p>
+          <div className="font-mono text-[13px] text-text-secondary border-t border-border-default pt-6">
+            <p className="mb-2"><strong className="text-text-primary font-medium">Stack:</strong> {engineer.stack}</p>
+            <p><strong className="text-text-primary font-medium">Currently learning:</strong> {engineer.learning}</p>
           </div>
         </motion.div>
 
@@ -58,7 +57,7 @@ export default function DualIdentity() {
           <div className="bg-bg-base p-2 border border-border-subtle rounded-full text-text-tertiary">
             <ArrowLeftRight className="w-5 h-5" />
           </div>
-          <span className="text-[10px] font-mono uppercase tracking-widest text-text-tertiary mt-4 writing-vertical rotate-180">one person</span>
+          <span className="text-[10px] font-mono uppercase tracking-widest text-text-tertiary mt-4 [writing-mode:vertical-rl] rotate-180">one person</span>
         </div>
 
         {/* PM Card */}
@@ -86,9 +85,9 @@ export default function DualIdentity() {
             </ul>
           </div>
 
-          <div className="font-mono text-[13px] text-text-tertiary border-t border-border-subtle pt-6">
-            <p className="mb-2"><strong className="text-text-secondary font-medium">Tools:</strong> {product.tools}</p>
-            <p><strong className="text-text-secondary font-medium">Currently reading:</strong> {product.reading}</p>
+          <div className="font-mono text-[13px] text-text-secondary border-t border-border-default pt-6">
+            <p className="mb-2"><strong className="text-text-primary font-medium">Tools:</strong> {product.tools}</p>
+            <p><strong className="text-text-primary font-medium">Currently reading:</strong> {product.reading}</p>
           </div>
         </motion.div>
       </div>

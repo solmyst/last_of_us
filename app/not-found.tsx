@@ -2,9 +2,9 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-bg-base flex items-center justify-center px-6">
+    <div className="min-h-screen flex items-center justify-center px-6">
       <div className="max-w-md w-full font-mono">
-        <div className="bg-[#0d1117] border border-border-subtle rounded-xl overflow-hidden shadow-2xl">
+        <div className="dark bg-[#0d1117] border border-border-subtle rounded-xl overflow-hidden shadow-2xl">
           <div className="bg-[#161b22] px-4 py-2 flex items-center gap-2 border-b border-border-subtle">
             <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
             <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
@@ -17,7 +17,7 @@ export default function NotFound() {
               <span className="text-accent">~</span>
               <span className="text-gray-100">cat error.log</span>
             </div>
-            <pre className="whitespace-pre-wrap text-gray-400 mb-6">
+            <pre className="whitespace-pre-wrap text-gray-300 mb-6">
 {`Error: Route not found
   at resolve(path) { ... }
   Expected: valid route
@@ -28,7 +28,7 @@ export default function NotFound() {
               <span className="text-accent">~</span>
               <Link
                 href="/"
-                className="text-accent hover:text-text-primary transition-colors underline underline-offset-4"
+                className="text-accent hover:text-white transition-colors underline underline-offset-4"
               >
                 cd ~/home
               </Link>

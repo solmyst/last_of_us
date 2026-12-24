@@ -1,16 +1,4 @@
-"use client";
-
-import { useEffect, useState } from "react";
-
 export default function AmbientBackground() {
-  const [mounted, setMounted] = useState(false);
-  
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
-
   return (
     <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-bg-base">
       {/* Global dot grid */}
@@ -42,7 +30,7 @@ export default function AmbientBackground() {
       />
       
       {/* Vignette mask to fade out the edges slightly and make text more readable */}
-      <div className="absolute inset-0" style={{ background: "var(--vignette-color)", maskImage: "radial-gradient(ellipse_at_center,transparent_20%,black_100%)", WebkitMaskImage: "radial-gradient(ellipse at center, transparent 20%, black 100%)" }} />
+      <div className="absolute inset-0" style={{ background: "var(--vignette-color)", maskImage: "radial-gradient(ellipse at center, transparent 20%, black 100%)", WebkitMaskImage: "radial-gradient(ellipse at center, transparent 20%, black 100%)" }} />
     </div>
   );
 }

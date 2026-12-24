@@ -8,7 +8,7 @@ type CursorState = "default" | "link" | "external" | "project" | "code" | "expan
 
 export default function Cursor() {
   const [cursorState, setCursorState] = useState<CursorState>("default");
-  const [isTouchDevice, setIsTouchDevice] = useState(true); // Default true to prevent SSR hydration mismatch
+  const [enabled, setEnabled] = useState(false);
 
   // Motion values for exact mouse position
   const mouseX = useMotionValue(-100);
@@ -24,11 +24,11 @@ export default function Cursor() {
   const dotY = useSpring(mouseY, { damping: 40, stiffness: 800, mass: 0.1 });
 
   useEffect(() => {
-    // Enable cursor only on non-touch devices
-    if (!('ontouchstart' in window) && navigator.maxTouchPoints === 0) {
-      setIsTouchDevice(false);
-      document.body.classList.add("has-custom-cursor");
-    }
+    // Keep the native cursor on touch devices and when motion is reduced
+    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    if (isTouch || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setEnabled(true);
+    document.body.classList.add("has-custom-cursor");
 
     const onMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
@@ -74,7 +74,7 @@ export default function Cursor() {
     };
   }, [mouseX, mouseY]);
 
-  if (isTouchDevice) return null;
+  if (!enabled) return null;
 
   const ringVariants = {
     default: {

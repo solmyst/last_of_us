@@ -24,7 +24,7 @@ We don't use "frameworks." We use **Survival Kits**:
 
 ## 🕹️ EXPERIMENTAL MODULES
 ### 1. The "Anush Portfolio Loader" (APL-2.4)
-A cinematic boot sequence that checks if your hardware can handle the sheer magnitude of this portfolio. It only runs once per session. If it runs twice, your browser is haunted.
+A cinematic boot sequence that checks if your hardware can handle the sheer magnitude of this portfolio. It only runs on your first visit. If it runs twice, your browser is haunted.
 
 ### 2. Quantum Sand Simulator
 A high-performance particle engine where you can draw shapes while questioning why you spent 4 hours on a sand simulator instead of studying for your OS exam. (It's Zen. Don't touch it.)

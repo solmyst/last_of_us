@@ -37,18 +37,8 @@ export default function EasterEgg() {
       }
     };
 
-    const handleCustomTrigger = () => {
-      setActive(true);
-      setVisibleLines(0);
-    };
-
     document.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("activate-easter-egg", handleCustomTrigger);
-    
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("activate-easter-egg", handleCustomTrigger);
-    };
+    return () => document.removeEventListener("keydown", handleKeyDown);
   }, [active]);
 
   useEffect(() => {
@@ -120,14 +110,10 @@ export default function EasterEgg() {
                 </motion.div>
               ))}
               {visibleLines < easterEggData.messages.length && (
-                <motion.div 
-                  className="w-2 h-4 bg-[#3ecf8e]"
-                  animate={{ opacity: [1, 0] }}
-                  transition={{ repeat: Infinity, duration: 0.8 }}
-                />
+                <div className="w-2 h-4 bg-[#3ecf8e] animate-pulse" />
               )}
             </div>
-            <div className="px-6 py-4 bg-[#111] border-t border-[#333] text-xs text-[#6b7280] flex justify-between">
+            <div className="px-6 py-4 bg-[#111] border-t border-[#333] text-xs text-[#9ca3af] flex justify-between">
               <span>[Click anywhere to dismiss]</span>
               <span>[ESC to exit]</span>
             </div>

@@ -1,173 +1,102 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { Check } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
 import { dualBrainData } from "@/lib/data";
 
+const { codeLines, pmItems } = dualBrainData;
+const TOTAL_CHARS = codeLines.reduce((sum, line) => sum + line.text.length, 0);
+const LINE_STARTS = codeLines.map((_, i) => codeLines.slice(0, i).reduce((sum, line) => sum + line.text.length, 0));
+
+const lineColor = (line: (typeof codeLines)[number]) =>
+  line.type === "comment" ? "text-text-tertiary italic" :
+  line.type === "import" ? "text-purple-700 dark:text-[#bb9af7]" :
+  line.text.includes("generateMeme") ? "text-blue-700 dark:text-[#7aa2f7]" :
+  line.text.includes("Ollama") ? "text-orange-700 dark:text-[#e0af68]" :
+  "";
+
 export default function DualBrainCard() {
-  const [typedLines, setTypedLines] = useState<string[]>(Array(dualBrainData.codeLines.length).fill(""));
-  const [currentLineIdx, setCurrentLineIdx] = useState(-1); // -1 means hasn't started
-  const [currentCharIdx, setCurrentCharIdx] = useState(0);
-  const [cursorVisible, setCursorVisible] = useState(false);
-  const [pmItemsVisible, setPmItemsVisible] = useState(0);
+  const reduceMotion = useReducedMotion();
+  const [typed, setTyped] = useState(0);
+  const [started, setStarted] = useState(false);
 
-  // Orchestrate the whole animation
   useEffect(() => {
-    // Start after card slides in
-    const startDelay = setTimeout(() => {
-      setCurrentLineIdx(0);
-    }, 400); // 1.2s + 0.4s = 1.6s from page load
-
-    // PM items start appearing
-    const pmStart = setTimeout(() => {
-      const pmInterval = setInterval(() => {
-        setPmItemsVisible(prev => {
-          if (prev >= dualBrainData.pmItems.length) {
-            clearInterval(pmInterval);
-            return prev;
-          }
-          return prev + 1;
-        });
-      }, 400);
-      return () => clearInterval(pmInterval);
-    }, 800); // slightly after code starts
-
-    return () => {
-      clearTimeout(startDelay);
-      clearTimeout(pmStart);
-    };
-  }, []);
-
-  // Code typing effect
-  useEffect(() => {
-    if (currentLineIdx >= 0 && currentLineIdx < dualBrainData.codeLines.length) {
-      const fullText = dualBrainData.codeLines[currentLineIdx].text;
-      
-      if (currentCharIdx < fullText.length) {
-        const charTimer = setTimeout(() => {
-          setTypedLines(prev => {
-            const newLines = [...prev];
-            newLines[currentLineIdx] = fullText.substring(0, currentCharIdx + 1);
-            return newLines;
-          });
-          setCurrentCharIdx(prev => prev + 1);
-        }, 30); // fast typing speed
-        return () => clearTimeout(charTimer);
-      } else {
-        // Move to next line
-        const lineTimer = setTimeout(() => {
-          setCurrentLineIdx(prev => prev + 1);
-          setCurrentCharIdx(0);
-        }, 80);
-        return () => clearTimeout(lineTimer);
-      }
-    } else if (currentLineIdx === dualBrainData.codeLines.length) {
-      // Done typing
-      setCursorVisible(true);
+    if (reduceMotion) {
+      setTyped(TOTAL_CHARS);
+      setStarted(true);
+      return;
     }
-  }, [currentLineIdx, currentCharIdx]);
+    // On a first visit the loader covers the card for about a second
+    const delay = document.documentElement.classList.contains("boot") ? 1500 : 600;
+    let interval: ReturnType<typeof setInterval>;
+    const start = setTimeout(() => {
+      setStarted(true);
+      let count = 0;
+      interval = setInterval(() => {
+        count += 1;
+        setTyped(count);
+        if (count >= TOTAL_CHARS) clearInterval(interval);
+      }, 16);
+    }, delay);
+    return () => {
+      clearTimeout(start);
+      clearInterval(interval);
+    };
+  }, [reduceMotion]);
 
   return (
-    <motion.div
-      className="relative flex flex-col sm:flex-row w-full bg-bg-surface border border-border-default rounded-xl overflow-hidden shadow-2xl"
-      whileHover="hover"
-      initial="rest"
-    >
+    <div className="relative flex flex-col sm:flex-row w-full bg-bg-surface border border-border-default rounded-2xl overflow-hidden shadow-2xl shadow-black/10 dark:shadow-black/40">
       {/* Code Side */}
-      <motion.div
-        className="w-full sm:w-1/2 p-5 border-b sm:border-b-0 sm:border-r border-border-default bg-gray-50 dark:bg-[#0a0a10]"
-        variants={{
-          rest: { x: 0 },
-          hover: { x: -3, transition: { type: "spring", stiffness: 400, damping: 30 } }
-        }}
-      >
-        <div className="flex items-center gap-1.5 mb-4 opacity-50">
+      <div className="w-full sm:w-[56%] p-5 border-b sm:border-b-0 sm:border-r border-border-default bg-bg-elevated/60">
+        <div className="flex items-center gap-1.5 mb-4">
           <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
-          <span className="ml-2 font-mono text-[10px] text-text-secondary uppercase">engineer_mode</span>
+          <span className="ml-2 font-mono text-[10px] text-text-tertiary uppercase tracking-wider">engineer_mode</span>
         </div>
-        
-        <div className="font-mono text-[11px] md:text-xs leading-[1.6] text-gray-800 dark:text-[#a9b1d6]">
-          {dualBrainData.codeLines.map((line, i) => (
-            <div key={i} className="min-h-[1.6em]">
-              <span className={
-                line.type === "comment" ? "text-gray-500 dark:text-[#565f89] italic" :
-                line.type === "import" ? "text-purple-600 dark:text-[#bb9af7]" :
-                line.type === "code" && line.text.includes("generateMeme") ? "text-blue-600 dark:text-[#7aa2f7]" :
-                line.type === "code" && line.text.includes("Ollama") ? "text-orange-600 dark:text-[#e0af68]" :
-                ""
-              }>
-                {typedLines[i]}
-              </span>
-              {currentLineIdx === i && <span className="inline-block w-2 h-3.5 ml-1 bg-accent/70 animate-pulse" />}
-            </div>
-          ))}
-          {cursorVisible && <span className="inline-block w-2 h-3.5 bg-accent/70 animate-pulse mt-1" />}
-        </div>
-      </motion.div>
 
-      {/* Center Divider line (glow) */}
-      <div className="absolute top-0 bottom-0 left-1/2 -ml-[1px] hidden sm:flex justify-center w-[2px]">
-        <motion.div 
-          className="w-[1px] h-full bg-accent"
-          variants={{
-            rest: { opacity: 0.3, boxShadow: "0 0 10px rgba(108,99,255,0.2)" },
-            hover: { opacity: 0.8, boxShadow: "0 0 20px rgba(108,99,255,0.6)" }
-          }}
-          animate={{
-            opacity: [0.3, 0.6, 0.3],
-          }}
-          transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-        />
+        <div className="font-mono text-[11px] leading-[1.7] text-text-secondary whitespace-pre-wrap">
+          {codeLines.map((line, i) => {
+            const shown = Math.max(0, Math.min(line.text.length, typed - LINE_STARTS[i]));
+            return (
+              <div key={i} className={`min-h-[1.7em] ${lineColor(line)}`}>
+                {/* The untyped rest is laid out but invisible, so typing never moves the page */}
+                {line.text.slice(0, shown)}
+                <span className="opacity-0">{line.text.slice(shown)}</span>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       {/* Product Side */}
-      <motion.div
-        className="w-full sm:w-1/2 p-5 bg-white dark:bg-[#0b0e14]"
-        variants={{
-          rest: { x: 0 },
-          hover: { x: 3, transition: { type: "spring", stiffness: 400, damping: 30 } }
-        }}
-      >
+      <div className="flex-1 p-5">
         <div className="flex items-center justify-between mb-5">
-          <span className="font-mono text-[10px] text-text-secondary uppercase opacity-70">product_mode</span>
+          <span className="font-mono text-[10px] text-text-tertiary uppercase tracking-wider">product_mode</span>
           <span className="w-1.5 h-1.5 rounded-full bg-pm-accent animate-pulse" />
         </div>
 
-        <div className="space-y-3 font-mono text-xs">
-          {dualBrainData.pmItems.map((item, i) => (
-            <div 
-              key={i} 
-              className={`flex items-start gap-3 transition-opacity duration-300 ${i < pmItemsVisible ? "opacity-100" : "opacity-0"}`}
+        <ul className="space-y-3 font-mono text-xs">
+          {pmItems.map((item, i) => (
+            <li
+              key={item.text}
+              style={{ transitionDelay: `${i * 350}ms` }}
+              className={`flex items-start gap-3 transition-opacity duration-300 ${started ? "opacity-100" : "opacity-0"}`}
             >
-              <div className={`mt-0.5 w-4 h-4 rounded-sm border flex items-center justify-center shrink-0 ${
-                item.active ? "border-pm-accent bg-pm-accent/10" :
-                item.done ? "border-border-strong bg-border-subtle" : "border-border-default"
+              <span className={`mt-0.5 w-4 h-4 rounded-sm border flex items-center justify-center shrink-0 ${
+                item.active ? "border-pm-accent bg-pm-accent/10" : "border-border-strong bg-bg-elevated"
               }`}>
-                {item.done && (
-                  <svg width="10" height="10" viewBox="0 0 12 12" className="overflow-visible">
-                    <motion.path
-                      d="M2 6 L5 9 L10 3"
-                      stroke="var(--text-primary)"
-                      strokeWidth="1.5"
-                      fill="none"
-                      strokeLinecap="round"
-                      initial={{ pathLength: 0 }}
-                      animate={i < pmItemsVisible ? { pathLength: 1 } : { pathLength: 0 }}
-                      transition={{ duration: 0.3, delay: 0.2, ease: "easeOut" }}
-                    />
-                  </svg>
-                )}
-                {item.active && <span className="w-1 h-1 bg-pm-accent rounded-full animate-ping" />}
-              </div>
-              <span className={`${item.done ? "text-text-secondary line-through decoration-text-tertiary" : "text-text-primary"}`}>
+                {item.done && <Check className="w-3 h-3 text-text-primary" />}
+                {item.active && <span className="w-1.5 h-1.5 bg-pm-accent rounded-full" />}
+              </span>
+              <span className={item.done ? "text-text-secondary line-through decoration-text-tertiary" : "text-text-primary"}>
                 {item.text}
               </span>
-            </div>
+            </li>
           ))}
-        </div>
-      </motion.div>
-    </motion.div>
+        </ul>
+      </div>
+    </div>
   );
 }

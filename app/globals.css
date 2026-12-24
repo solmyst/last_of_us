@@ -3,86 +3,69 @@
 @tailwind utilities;
 
 :root {
-  /* Light Mode (Default) */
-  --bg-base: #f8f9fa;
+  color-scheme: light;
+
+  --bg-base: #f7f7fa;
   --bg-surface: #ffffff;
-  --bg-elevated: #f3f4f6;
-  --bg-overlay: #ffffff;
+  --bg-elevated: #f0f0f5;
 
-  --border-subtle: rgba(0,0,0,0.05);
-  --border-default: rgba(0,0,0,0.1);
-  --border-strong: rgba(0,0,0,0.15);
+  --border-subtle: rgba(17,17,40,0.08);
+  --border-default: rgba(17,17,40,0.13);
+  --border-strong: rgba(17,17,40,0.24);
 
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --text-tertiary: #9ca3af;
+  --text-primary: #14141f;
+  --text-secondary: #4b4b60;
+  --text-tertiary: #65657b;
 
   --accent: #5a52e6;
-  --accent-dim: rgba(90,82,230,0.1);
-  --accent-border: rgba(90,82,230,0.3);
+  --pm-accent: #0e7490;
 
-  --green: #10b981;
-  --amber: #f59e0b;
-  --red: #ef4444;
+  --green: #047857;
+  --amber: #b45309;
 
-  --pm-accent: #0891b2;
-  --pm-dim: rgba(8,145,178,0.1);
-
-  --dynamic-accent: var(--accent);
-  
-  --dot-color: rgba(0,0,0,0.15);
-  --vignette-color: rgba(248,249,250,0.7);
+  --dot-color: rgba(17,17,40,0.1);
+  --vignette-color: rgba(247,247,250,0.7);
 }
 
 .dark {
-  /* Dark Mode */
-  --bg-base: #080810;
-  --bg-surface: #0e0e1a;
-  --bg-elevated: #14141f;
-  --bg-overlay: #1c1c2e;
+  color-scheme: dark;
 
-  --border-subtle: rgba(255,255,255,0.05);
-  --border-default: rgba(255,255,255,0.09);
-  --border-strong: rgba(255,255,255,0.16);
+  --bg-base: #080810;
+  --bg-surface: #101019;
+  --bg-elevated: #191926;
+
+  --border-subtle: rgba(255,255,255,0.07);
+  --border-default: rgba(255,255,255,0.12);
+  --border-strong: rgba(255,255,255,0.22);
 
   --text-primary: #f0f0f8;
-  --text-secondary: #8888a8;
-  --text-tertiary: #44445a;
+  --text-secondary: #a9a9c2;
+  --text-tertiary: #8686a2;
 
-  --accent: #6c63ff;
-  --accent-dim: rgba(108,99,255,0.12);
-  --accent-border: rgba(108,99,255,0.3);
+  --accent: #8f88ff;
+  --pm-accent: #22d3ee;
 
   --green: #3ecf8e;
   --amber: #f59e0b;
-  --red: #f43f5e;
 
-  --pm-accent: #06b6d4;
-  --pm-dim: rgba(6,182,212,0.1);
-
-  --dynamic-accent: var(--accent);
-  
-  --dot-color: rgba(255,255,255,0.15);
+  --dot-color: rgba(255,255,255,0.1);
   --vignette-color: rgba(8,8,16,0.8);
 }
 
-body {
-  color: var(--text-primary);
-  background-color: var(--bg-base);
-  font-family: var(--font-inter), sans-serif;
-  overflow-x: hidden;
-}
+/* With each section's own top padding this clears the floating nav */
+html { scroll-padding-top: 2rem; }
 
-/* Base Headings */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-fragment-mono), monospace;
-  font-weight: 500;
-}
+/* The page behind an open menu must not scroll */
+html:has(dialog[open]) { overflow: hidden; }
 
-/* Custom Selection */
 ::selection {
-  background: var(--accent-dim);
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
   color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* Scrollbar */
@@ -94,69 +77,57 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--bg-base);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--bg-elevated);
+  background: var(--border-strong);
   border-radius: 4px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--border-default);
+
+/* Entrance used by the nav, hero and menu. --boot is the loader's lead time, --d the item's own delay. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+.rise {
+  animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--boot, 0s) + var(--d, 0s));
 }
 
-/* Utility classes for backgrounds */
-.bg-base { background-color: var(--bg-base); }
-.bg-surface { background-color: var(--bg-surface); }
-.bg-elevated { background-color: var(--bg-elevated); }
-.bg-overlay { background-color: var(--bg-overlay); }
-
-.border-subtle { border-color: var(--border-subtle); }
-.border-default { border-color: var(--border-default); }
-.border-strong { border-color: var(--border-strong); }
-
-.text-primary { color: var(--text-primary); }
-.text-secondary { color: var(--text-secondary); }
-.text-tertiary { color: var(--text-tertiary); }
-.text-accent { color: var(--accent); }
-.text-pm-accent { color: var(--pm-accent); }
-
-/* Animated Scanline for MemeForge */
-@keyframes scanline {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(200%); }
+/* First-visit loader: 1s in total, driven only by CSS so it never waits for hydration */
+.loader { display: none; }
+html.boot { --boot: 0.8s; }
+html.boot .loader {
+  display: flex;
+  animation: loader-out 0.2s ease-in 0.8s both;
 }
-
-.scanline-hover:hover .scanline-effect {
-  animation: scanline 2s linear infinite;
-  display: block;
+.loader-line { animation: rise 0.25s ease-out both; }
+.loader-bar {
+  transform-origin: left;
+  animation: loader-bar 0.75s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
-
-.scanline-effect {
-  display: none;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 40%;
-  background: linear-gradient(transparent, rgba(108,99,255,0.08), transparent);
-  pointer-events: none;
-}
-
-
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+@keyframes loader-bar { from { transform: scaleX(0); } }
 
 /* Marquee animation */
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+.animate-marquee { animation: marquee 20s linear infinite; }
+.animate-marquee:hover { animation-play-state: paused; }
 
-.animate-marquee {
-  animation: marquee 20s linear infinite;
-}
-.animate-marquee:hover {
-  animation-play-state: paused;
+/* Only set on devices without touch, see components/cursor.tsx */
+body.has-custom-cursor, body.has-custom-cursor * {
+  cursor: none !important;
 }
 
-/* Hide default cursor globally on desktop if using custom cursor */
-@media (min-width: 1024px) {
-  body.has-custom-cursor, body.has-custom-cursor * {
-    cursor: none !important;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
+  /* The strip no longer moves, so let the reader scroll it */
+  .animate-marquee { animation: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }

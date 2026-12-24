@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { decisionsLog, Decision } from "@/lib/data";
 
@@ -15,6 +15,7 @@ const CONTEXT_COLORS = {
 function TypewriterText({ text, startDelay = 0 }: { text: string; startDelay?: number }) {
   const [displayed, setDisplayed] = useState("");
   const [started, setStarted] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const startTimer = setTimeout(() => {
@@ -41,8 +42,9 @@ function TypewriterText({ text, startDelay = 0 }: { text: string; startDelay?: n
 
   return (
     <span>
-      {displayed}
-      {started && displayed.length < text.length && <span className="animate-pulse">_</span>}
+      {reduceMotion ? text : displayed}
+      {/* The untyped rest already takes its space, so the page does not move while typing */}
+      {!reduceMotion && <span className="opacity-0">{text.slice(displayed.length)}</span>}
     </span>
   );
 }
@@ -67,30 +69,23 @@ function DecisionAccordion({ decision }: { decision: Decision }) {
 
       {/* Header */}
       <motion.button
-        className="w-full text-left py-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 hover:bg-bg-elevated/30 transition-colors px-4 -ml-4 rounded-lg"
+        className="w-full text-left py-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 hover:bg-bg-elevated/60 transition-colors px-4 -ml-4 rounded-lg"
+        type="button"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         whileHover={{ x: 4, transition: { type: "spring", stiffness: 400, damping: 30 } }}
       >
-        <div className="flex items-center gap-4 min-w-[180px] shrink-0">
+        <div className="flex items-center gap-4 sm:w-[210px] shrink-0">
           <span className="font-mono text-sm text-text-secondary">{decision.date}</span>
           <div className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ backgroundColor: color }}></span>
-              <span className="relative inline-flex rounded-full h-2 w-2" style={{ backgroundColor: color }}></span>
-            </span>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-text-tertiary">{decision.context}</span>
+            <span className="rounded-full h-2 w-2" style={{ backgroundColor: color }} />
+            <span className="font-mono text-[11px] uppercase tracking-wider text-text-tertiary">{decision.context}</span>
           </div>
         </div>
 
         <div className="flex-1 text-lg md:text-xl font-medium text-text-primary pr-8 relative">
           {decision.statement}
-          <motion.div
-            className="absolute right-0 top-1/2 -translate-y-1/2 text-text-tertiary"
-            animate={{ rotate: isOpen ? 180 : 0 }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          >
-            <ChevronDown className="w-5 h-5" />
-          </motion.div>
+          <ChevronDown className={`absolute right-0 top-1/2 -mt-2.5 w-5 h-5 text-text-tertiary transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
         </div>
       </motion.button>
 
@@ -107,16 +102,16 @@ function DecisionAccordion({ decision }: { decision: Decision }) {
             <div className="py-6 border-t border-border-subtle">
               <div className="grid sm:grid-cols-2 gap-4 mb-8">
                 {/* Option A */}
-                <div className="bg-bg-surface border border-border-default rounded p-5 relative overflow-hidden">
+                <div className="bg-bg-surface border border-border-default rounded-xl p-5 relative overflow-hidden">
                   {decision.chose === "B" && (
                     <motion.div
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
                       transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
-                      className="absolute top-1/2 left-0 right-0 h-[1px] bg-text-tertiary origin-left z-10"
+                      className="absolute top-0 left-0 right-0 h-[2px] bg-text-tertiary/50 origin-left z-10"
                     />
                   )}
-                  <div className={`relative z-0 ${decision.chose === "B" ? "opacity-40" : ""}`}>
+                  <div className={`relative z-0 ${decision.chose === "B" ? "opacity-80" : ""}`}>
                     <div className="flex items-start justify-between mb-2">
                       <span className="font-mono text-sm text-text-secondary">Option A</span>
                       {decision.chose === "A" && (
@@ -135,21 +130,21 @@ function DecisionAccordion({ decision }: { decision: Decision }) {
                       )}
                     </div>
                     <h4 className="text-[15px] font-medium text-text-primary mb-2">{decision.optionA.label}</h4>
-                    <p className="text-sm text-text-tertiary">{decision.optionA.why}</p>
+                    <p className="text-sm text-text-secondary">{decision.optionA.why}</p>
                   </div>
                 </div>
 
                 {/* Option B */}
-                <div className="bg-bg-surface border border-border-default rounded p-5 relative overflow-hidden">
+                <div className="bg-bg-surface border border-border-default rounded-xl p-5 relative overflow-hidden">
                   {decision.chose === "A" && (
                     <motion.div
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
                       transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
-                      className="absolute top-1/2 left-0 right-0 h-[1px] bg-text-tertiary origin-left z-10"
+                      className="absolute top-0 left-0 right-0 h-[2px] bg-text-tertiary/50 origin-left z-10"
                     />
                   )}
-                  <div className={`relative z-0 ${decision.chose === "A" ? "opacity-40" : ""}`}>
+                  <div className={`relative z-0 ${decision.chose === "A" ? "opacity-80" : ""}`}>
                     <div className="flex items-start justify-between mb-2">
                       <span className="font-mono text-sm text-text-secondary">Option B</span>
                       {decision.chose === "B" && (
@@ -168,12 +163,12 @@ function DecisionAccordion({ decision }: { decision: Decision }) {
                       )}
                     </div>
                     <h4 className="text-[15px] font-medium text-text-primary mb-2">{decision.optionB.label}</h4>
-                    <p className="text-sm text-text-tertiary">{decision.optionB.why}</p>
+                    <p className="text-sm text-text-secondary">{decision.optionB.why}</p>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-bg-elevated/50 p-5 rounded border border-border-subtle mb-6">
+              <div className="bg-bg-elevated/60 p-5 rounded-xl border border-border-subtle mb-6">
                 <span className="font-mono text-xs text-text-tertiary uppercase block mb-2">The Tradeoff</span>
                 <p className="text-[15px] leading-relaxed text-text-secondary">
                   {decision.because}
@@ -202,18 +197,18 @@ export default function Decisions() {
   const lineHeight = useTransform(scrollYProgress, [0, 0.8], ["0%", "100%"]);
 
   return (
-    <section id="decisions" ref={sectionRef} className="py-24 max-w-7xl mx-auto px-6">
-      <div className="mb-16 md:mb-20">
+    <section id="decisions" ref={sectionRef} className="py-16 md:py-24 max-w-7xl mx-auto px-6">
+      <div className="mb-12 md:mb-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="flex flex-col"
         >
-          <div className="flex items-center gap-4 mb-4 relative">
+          <div className="flex items-center gap-4 mb-4">
             <span className="font-mono text-sm tracking-widest text-accent uppercase">03. DECISIONS</span>
             <div className="h-[1px] w-24 bg-border-strong" />
-            <span className="font-mono text-[10px] text-text-secondary absolute -top-4 right-0 opacity-60">--read_only --human</span>
+            <span className="hidden sm:block ml-auto font-mono text-[11px] text-text-tertiary">--read_only --human</span>
           </div>
           <h2 className="text-2xl md:text-4xl font-bold text-text-primary uppercase tracking-tight">Decisions Log</h2>
         </motion.div>

@@ -6,7 +6,6 @@ export type ProjectStatus = "live" | "shipped" | "wip" | "academic" | "pilot" | 
 
 export interface Project {
   id: string;
-  number: string;
   status: ProjectStatus;
   name: string;
   tagline: string;
@@ -19,9 +18,7 @@ export interface Project {
   links: {
     live?: string;
     github?: string;
-    caseStudy?: string;
   };
-  featured?: boolean;
 }
 
 export interface Decision {
@@ -152,7 +149,6 @@ export const labProjects: LabProject[] = [
 export const projects: Project[] = [
   {
     id: "krate",
-    number: "001",
     status: "shipped",
     name: "krate",
     tagline: "A container runtime built from scratch in Go.",
@@ -173,15 +169,13 @@ export const projects: Project[] = [
       }
     ],
     stack: ["Go", "Linux Namespaces", "cgroups v2", "OverlayFS", "Cobra", "Gin", "HTML5/JS"],
-    image: "/projects/krate.png",
+    image: "/projects/krate.webp",
     links: {
       github: "https://github.com/solmyst/krate",
     },
-    featured: true,
   },
   {
     id: "interview-ace",
-    number: "002",
     status: "pilot",
     name: "InterviewAce",
     tagline: "Interview practice for candidates. A structured first round for hiring teams.",
@@ -213,16 +207,13 @@ export const projects: Project[] = [
       }
     ],
     stack: ["React", "TypeScript", "Express", "SQLite", "NVIDIA", "AssemblyAI", "Sarvam", "MediaPipe", "bubblewrap"],
-    image: "/projects/interviewace.jpg",
+    image: "/projects/interviewace.webp",
     links: {
-      github: "https://github.com/solmyst/AI-Powered-Interview-Coaching",
       live: "https://anvaya.indiasouthcentral.cloudapp.azure.com/interviewace/",
     },
-    featured: true,
   },
   {
     id: "resume-tailor",
-    number: "003",
     status: "live",
     name: "AI Resume Tailor",
     tagline: "Tailor a resume to the role, with context.",
@@ -243,16 +234,14 @@ export const projects: Project[] = [
       }
     ],
     stack: ["React 18", "Python Flask", "spaCy", "Tailwind CSS", "OpenAI GPT", "TypeScript"],
-    image: "/projects/AI-resume-tailor.png",
+    image: "/projects/AI-resume-tailor.webp",
     links: {
       github: "https://github.com/solmyst/ai-resume-tailor",
       live: "https://solmyst.github.io/ai-resume-tailor/",
     },
-    featured: true,
   },
   {
     id: "memeforge",
-    number: "004",
     status: "live",
     name: "MemeForge AI",
     tagline: "Local-first AI meme generation. Snap, Roast, Repeat.",
@@ -273,16 +262,14 @@ export const projects: Project[] = [
       }
     ],
     stack: ["Next.js 14", "Ollama", "PWA", "TypeScript", "Tailwind CSS", "Canvas API"],
-    image: "/projects/memeforge.png",
+    image: "/projects/memeforge.webp",
     links: {
       github: "https://github.com/solmyst/MemeForge-AI",
       live: "https://solmyst.github.io/MemeForge-AI/",
     },
-    featured: true,
   },
   {
     id: "f1-dashboard",
-    number: "005",
     status: "live",
     name: "F1 Pit Wall Dashboard",
     tagline: "High-performance Electron telemetry widget with CSS3 animations.",
@@ -303,16 +290,14 @@ export const projects: Project[] = [
       }
     ],
     stack: ["Electron", "Vanilla JS", "CSS3 Animations", "PWA", "Node.js"],
-    image: "/projects/F1.png",
+    image: "/projects/F1.webp",
     links: {
       github: "https://github.com/solmyst/f1-dashboard",
       live: "https://solmyst.github.io/f1-dashboard/",
     },
-    featured: false,
   },
   {
     id: "trip-helper",
-    number: "006",
     status: "shipped",
     name: "Trip Helper (Indian Roads)",
     tagline: "Road trip planning with accurate toll and fuel estimates.",
@@ -333,15 +318,13 @@ export const projects: Project[] = [
       }
     ],
     stack: ["Flutter", "Dart", "Spring Boot", "MySQL", "Java", "Provider"],
-    image: "/projects/trip-optimizer.png",
+    image: "/projects/trip-optimizer.webp",
     links: {
       github: "https://github.com/solmyst/Trip_Helper",
     },
-    featured: false,
   },
   {
     id: "sand-art",
-    number: "007",
     status: "live",
     name: "Interactive Sand Simulator",
     tagline: "Physics-based particle art in your browser.",
@@ -362,16 +345,14 @@ export const projects: Project[] = [
       }
     ],
     stack: ["JavaScript", "p5.js", "HTML5 Canvas", "CSS3"],
-    image: "/projects/sand-art.png",
+    image: "/projects/sand-art.webp",
     links: {
       github: "https://github.com/solmyst/Sand-falling-project",
       live: "https://solmyst.github.io/Sand-falling-project/",
     },
-    featured: false,
   },
   {
     id: "ascii-camera",
-    number: "008",
     status: "demo",
     name: "ASCII Video Filter",
     tagline: "The world through a developer's eyes.",
@@ -392,16 +373,14 @@ export const projects: Project[] = [
       }
     ],
     stack: ["TypeScript", "Canvas API", "Webcam API", "CSS Grid"],
-    image: "/projects/ASCII.png",
+    image: "/projects/ASCII.webp",
     links: {
       github: "https://github.com/solmyst/ascii-camera",
       live: "https://solmyst.github.io/ascii-camera/",
     },
-    featured: false,
   },
   {
     id: "relay-voice",
-    number: "009",
     status: "demo",
     name: "Relay Voice",
     tagline: "Better conversations. Clearer next steps.",
@@ -422,9 +401,8 @@ export const projects: Project[] = [
       }
     ],
     stack: ["Python", "FastAPI", "SQLite", "JavaScript", "Gnani", "Groq", "Gemini", "Silero VAD"],
-    image: "/projects/relay-voice.png",
+    image: "/projects/relay-voice.webp",
     links: { github: "https://github.com/solmyst/calling-sas", live: "https://solmyst.github.io/calling-sas/" },
-    featured: true,
   },
 ];
 
@@ -433,8 +411,12 @@ export const projects: Project[] = [
 
 const firstDecision = (id: string) => projects.find(project => project.id === id)?.decisions.slice(0, 1) ?? [];
 
+// InterviewAce lists its decisions oldest first and both belong in the log.
+const interviewAceDecisions = [...(projects.find(project => project.id === "interview-ace")?.decisions ?? [])].reverse();
+
 export const decisionsLog: Decision[] = [
-  ...["interview-ace", "relay-voice", "krate", "resume-tailor"].flatMap(firstDecision),
+  ...interviewAceDecisions,
+  ...["relay-voice", "krate", "resume-tailor"].flatMap(firstDecision),
   {
     id: "global-state-management",
     date: "May 2025",
@@ -580,8 +562,6 @@ export const proofStats = [
   { value: "500+", label: "DSA Problems Solved" },
 ];
 
-export const proofAttribution = "Motor Insurance results achieved as part of the Park+ core team: 2K to 14K DAU and 5 to 60 daily policy sales in eight weeks.";
-
 // ─── CASE STUDIES (PM PROOF) ──────────────────────────────────────────────────
 
 export interface CaseStudy {
@@ -639,23 +619,11 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-// ─── CURRENTLY BLOCK ─────────────────────────────────────────────────────────
-
-export const currently = {
-  building: "InterviewAce, Relay Voice and Meetingport",
-  learning: "System design at scale, Advanced Go patterns, LLM Agents",
-  reading: "Inspired by Marty Cagan and Clean Architecture",
-  listening: "Lofi Beats for deep work",
-};
-
 // ─── PERSONAL ─────────────────────────────────────────────────────────────────
 
 export const personal = {
   name: "Anush Gupta",
-  handle: "sol / solmyst",
   university: "JECRC University (CS, AI & ML — Xebia Specialization)",
-  year: "B.Tech CS (AI & ML) — Class of 2027",
-  educationPeriod: "August 2023 - April 2027",
   graduating: "2027",
   email: "anushgupta105@gmail.com",
   github: "https://github.com/solmyst",
@@ -697,12 +665,12 @@ export const timeline = [
   {
     year: "2025",
     title: "Motor Insurance & AI products @ Park+",
-    description: "Part of the core team that grew Motor Insurance from 2K to 14K DAU (7x) and daily policy sales from 5 to 60 (12x) in eight weeks. Built AI Interview Coach and AI Resume Tailor end to end."
+    description: "Doubled daily test-drive bookings and built the review ecosystem. Part of the core team that grew Motor Insurance from 2K to 14K DAU (7x) and daily policy sales from 5 to 60 (12x) in eight weeks. Built AI Interview Coach and AI Resume Tailor end to end."
   },
   {
     year: "2024",
     title: "Discovery, trust & growth @ Park+",
-    description: "Doubled daily test-drive bookings, built the review ecosystem, and launched Phonebook (4,000+ DAU, 1Cr+ contacts synced)."
+    description: "Launched Phonebook (4,000+ DAU, 1Cr+ contacts synced)."
   },
   {
     year: "2023–2027",
@@ -777,10 +745,9 @@ export const dualBrainData = {
 
 export const loadingScreenData = {
   lines: [
-    { delay: 0, dur: 0, type: 'spacer' },
-    { delay: 80, dur: 200, prefix: 'SYS', cls: 'text-white/20', text: 'initializing...' },
-    { delay: 300, dur: 160, prefix: 'OK', cls: 'text-emerald-400', text: 'product manager · builder' },
-    { delay: 500, dur: 120, prefix: 'BOOT', cls: 'text-white/80', text: 'launching portfolio...' },
+    { delay: 80, prefix: 'SYS', cls: 'text-white/50', text: 'initializing...' },
+    { delay: 300, prefix: 'OK', cls: 'text-emerald-400', text: 'product manager · builder' },
+    { delay: 500, prefix: 'BOOT', cls: 'text-white/80', text: 'launching portfolio...' },
   ]
 };
 

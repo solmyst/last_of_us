@@ -16,7 +16,7 @@ export default function About() {
   const pathLength = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
 
   return (
-    <section id="about" ref={containerRef} className="py-24 max-w-6xl mx-auto px-6 border-t border-border-subtle overflow-hidden">
+    <section id="about" ref={containerRef} className="py-16 md:py-24 max-w-6xl mx-auto px-6 border-t border-border-subtle overflow-x-clip">
       <div className="flex flex-col gap-16">
 
         {/* Header Section */}
@@ -26,10 +26,10 @@ export default function About() {
           viewport={{ once: true }}
           className="flex flex-col"
         >
-          <div className="flex items-center gap-4 mb-4 relative">
+          <div className="flex items-center gap-4 mb-4">
             <span className="font-mono text-sm tracking-widest text-accent uppercase">06. ABOUT</span>
             <div className="h-[1px] w-24 bg-border-strong" />
-            <span className="font-mono text-[10px] text-text-secondary absolute -top-4 right-0 opacity-60">--read_only --human</span>
+            <span className="hidden sm:block ml-auto font-mono text-[11px] text-text-tertiary">--read_only --human</span>
           </div>
           <h2 className="text-2xl md:text-4xl font-bold text-text-primary uppercase tracking-tight">The story so far</h2>
         </motion.div>
@@ -39,10 +39,10 @@ export default function About() {
           {/* Left: Waterfall Timeline Section */}
           <div className="relative pl-6 md:pl-12">
             {/* Waterfall Line Background */}
-            <div className="absolute left-[-20px] md:left-[-44px] top-2 w-[2px] h-full bg-border-subtle/30 rounded-full" />
+            <div className="absolute left-[3px] top-2 w-[2px] h-full bg-border-default rounded-full" />
 
             {/* Animated Flowing Line */}
-            <div className="absolute left-[-20px] md:left-[-44px] top-2 h-full z-10">
+            <div className="absolute left-[3px] top-2 h-full">
               {/* Core stream */}
               <motion.div
                 style={{ scaleY: pathLength }}
@@ -74,7 +74,7 @@ export default function About() {
                   style={{ top: `${pos * 100}%` }}
                   animate={{ y: [0, 10, 0], opacity: [0.2, 0.7, 0.2] }}
                   transition={{ duration: 2 + i, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute -left-[5px] w-2 h-2 rounded-full bg-accent/50 blur-[1px]"
+                  className="absolute -left-[3px] w-2 h-2 rounded-full bg-accent/50 blur-[1px]"
                 />
               ))}
             </div>
@@ -93,20 +93,17 @@ export default function About() {
         </div>
 
         {/* Footer: Outside Code & Certs */}
-        <div className="grid md:grid-cols-[1.5fr_1fr] gap-8 items-start">
+        <div className="grid md:grid-cols-[1.5fr_1fr] gap-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="w-full pt-12"
+            className="w-full"
           >
-            <div className="flex items-start gap-4 p-6 bg-bg-surface/30 border border-border-subtle rounded-2xl relative overflow-hidden h-full">
-              <div className="absolute top-0 right-0 p-2 opacity-10">
-                <GitBranch className="w-12 h-12" />
-              </div>
+            <div className="flex items-start gap-4 p-6 bg-bg-surface border border-border-default rounded-2xl h-full">
               <div className="w-1 h-12 bg-accent/40 rounded-full shrink-0" />
-              <p className="text-text-tertiary text-[15px] leading-relaxed font-mono italic relative z-10">
+              <p className="text-text-tertiary text-[15px] leading-relaxed font-mono italic">
                 Outside code: <span className="text-text-secondary not-italic font-sans">{personal.outsideCode}</span>
               </p>
             </div>
@@ -117,13 +114,13 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="pt-12"
+            className="w-full"
           >
-            <div className="p-6 border border-border-subtle rounded-2xl bg-bg-surface/10 h-full">
-              <h4 className="text-xs font-mono tracking-widest text-accent uppercase mb-4 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+            <div className="p-6 border border-border-default rounded-2xl bg-bg-surface h-full">
+              <h3 className="text-xs font-mono tracking-widest text-accent uppercase mb-4 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-accent" />
                 Certifications
-              </h4>
+              </h3>
               <ul className="flex flex-col gap-2">
                 {(personal as { certifications?: string[] }).certifications?.map((cert, i) => (
                   <li key={i} className="text-[13px] text-text-secondary flex items-start gap-2 group cursor-default">
@@ -146,23 +143,23 @@ function TimelineItem({ item }: { item: { year: string, title: string, descripti
   const isInView = useInView(itemRef, {
     margin: "0px 0px -20% 0px",
     amount: 0.4,
-    once: false
+    once: true
   });
 
   return (
     <motion.div
       ref={itemRef}
-      initial={{ opacity: 0.2, scale: 0.95 }}
-      animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0.2, scale: 0.95 }}
+      initial={{ opacity: 0.2 }}
+      animate={{ opacity: isInView ? 1 : 0.2 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
       className="relative group"
     >
       {/* Waterfall Splash/Point */}
-      <div className="absolute -left-[28px] md:-left-[52px] top-1.5 w-4 h-4 rounded-full border-2 border-accent bg-bg-base z-20 group-hover:scale-125 group-hover:bg-accent transition-all duration-300 shadow-[0_0:10px_rgba(108,99,255,0.3)]" />
+      <div className="absolute -left-[28px] md:-left-[52px] top-1.5 w-4 h-4 rounded-full border-2 border-accent bg-bg-base z-20 group-hover:scale-125 group-hover:bg-accent transition-all duration-300 shadow-[0_0_10px_rgba(108,99,255,0.3)]" />
 
       <span className="block font-mono text-xs text-accent mb-2 tracking-widest font-bold">{item.year}</span>
       <h3 className="text-xl md:text-2xl font-bold text-text-primary mb-3 group-hover:translate-x-2 transition-transform duration-300">{item.title}</h3>
-      <p className="text-[15px] text-text-tertiary leading-relaxed max-w-md font-sans">
+      <p className="text-[15px] text-text-secondary leading-relaxed max-w-md">
         {item.description}
       </p>
     </motion.div>
@@ -203,7 +200,7 @@ console.log("Ready to build.");`;
       initial={{ opacity: 0, scale: 0.95 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
-      className={`bg-[#0d1117] border rounded-xl overflow-hidden shadow-2xl font-mono transition-colors duration-300 border-border-subtle`}
+      className="dark bg-[#0d1117] border border-border-default rounded-xl overflow-hidden shadow-2xl shadow-black/20 font-mono"
     >
       {/* Terminal Header */}
       <div className="bg-[#161b22] px-4 py-2 flex items-center justify-between border-b border-border-subtle">
@@ -212,8 +209,8 @@ console.log("Ready to build.");`;
           <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
           <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
         </div>
-        <div className="flex items-center gap-2 opacity-50">
-          <GitBranch className="w-3 h-3 text-[#9ca3af]" />
+        <div className="flex items-center gap-2 text-xs text-[#9ca3af]">
+          <GitBranch className="w-3 h-3" />
             bash — 80x24
         </div>
       </div>
@@ -226,9 +223,7 @@ console.log("Ready to build.");`;
           <span className="text-gray-100">cat anush.profile.ts</span>
         </div>
 
-        <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] text-gray-400 mb-6">
-          {text}
-        </pre>
+        <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] text-gray-300 mb-6">{text}</pre>
 
         {/* Static Prompt */}
         <div className="mt-4 pt-4 border-t border-white/5">
@@ -236,11 +231,7 @@ console.log("Ready to build.");`;
             <span className="text-green">➜</span>
             <span className="text-accent">~</span>
             <div className="flex items-center gap-2">
-              <motion.span
-                animate={{ opacity: [0, 1, 0] }}
-                transition={{ repeat: Infinity, duration: 0.8 }}
-                className="w-2 h-4 bg-accent inline-block"
-              />
+              <span className="w-2 h-4 bg-accent inline-block animate-pulse" />
             </div>
           </div>
         </div>

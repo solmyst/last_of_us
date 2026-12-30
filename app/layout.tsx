@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 
 import "./globals.css";
 import Cursor from "@/components/cursor";
+import { personal } from "@/lib/data";
 import AmbientBackground from "@/components/ambient-background";
 import { ThemeProvider } from "@/components/theme-provider";
 
@@ -40,6 +41,16 @@ export const metadata: Metadata = {
   },
 };
 
+// Tells search engines that the name, the profiles and this site belong to one person.
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: personal.name,
+  url: "https://anush.tech",
+  affiliation: { "@type": "CollegeOrUniversity", name: "JECRC University" },
+  sameAs: [personal.linkedin, personal.github, personal.leetcode, personal.twitter, "https://buildverse.anush.tech"],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -51,6 +62,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased text-text-primary bg-bg-base overflow-x-hidden transition-colors duration-300`}
       >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <AmbientBackground />
           {children}

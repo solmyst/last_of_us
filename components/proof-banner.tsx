@@ -12,7 +12,7 @@ function AnimatedNumber({ value }: { value: string }) {
   const suffix = isNumber ? numMatch[2] : "";
   
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const isInView = useInView(ref, { once: true, margin: "120px 0px" });
   const count = useMotionValue(target);
   const reduceMotion = useReducedMotion();
   const rounded = useTransform(count, Math.round);
@@ -61,7 +61,7 @@ export default function ProofBanner() {
       <div className="flex md:hidden py-4 font-mono text-[12px] text-text-secondary tracking-wide whitespace-nowrap overflow-hidden motion-reduce:overflow-x-auto">
         <div className="animate-marquee flex gap-8 pr-8">
           {[...proofStats, ...proofStats].map((stat, i) => (
-            <div key={i} className="flex items-center shrink-0">
+            <div key={i} aria-hidden={i >= proofStats.length || undefined} className="flex items-center shrink-0">
               <span className="text-text-primary font-bold mr-2">{stat.value}</span>
               <span className="flex items-center gap-1.5">
                 {stat.label.toLowerCase().includes("github") && <GitBranch className="w-3 h-3" />}

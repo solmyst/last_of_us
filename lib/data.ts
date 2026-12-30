@@ -14,10 +14,12 @@ export interface Project {
   whatIBuilt: string;        // engineer voice — the technical description
   decisions: Decision[];     // the key architectural/product decisions made
   stack: string[];
-  image?: string;            // path to project mockup/screenshot
+  image?: string;
+  concept?: boolean;         // the image is concept art, not a capture of the running project
   links: {
     live?: string;
     github?: string;
+    note?: string;           // what a visitor should know before opening the live link
   };
 }
 
@@ -153,8 +155,8 @@ export const projects: Project[] = [
     name: "krate",
     tagline: "A container runtime built from scratch in Go.",
     userProblem: "Docker abstracts everything, but understanding containerization requires diving into Linux primitives. Developers need a clear, minimal implementation of namespaces, cgroups, and overlay FS to understand container runtimes without the bloat.",
-    outcome: "Successfully implemented process isolation (UTS/PID/NS/NET), resource limiting (cgroups v2), and copy-on-write filesystem (OverlayFS) with a web dashboard served by a custom Go HTTP daemon.",
-    whatIBuilt: "Written in Go, utilizing raw system calls (clone, pivot_root, mount, unshare). Built a CLI with Cobra, a REST API with Gin, and a minimal Web UI dashboard for monitoring container memory and CPU usage in real-time.",
+    outcome: "Runs a Linux process with its own hostname, process list, mounts and network, limits its memory and CPU with cgroups v2, and gives it a copy-on-write filesystem with OverlayFS. A Go HTTP daemon serves a web dashboard.",
+    whatIBuilt: "Written in Go on raw Linux system calls: clone with namespace flags, mount and chroot. The CLI uses Cobra, the REST API uses Go's standard net/http, and a small web dashboard shows each container's memory and CPU use in real time.",
     decisions: [
       {
         id: "krate-go-vs-rust",
@@ -165,11 +167,12 @@ export const projects: Project[] = [
         optionB: { label: "Rust", why: "Superior safety guarantees and closer mapping to C system interfaces." },
         chose: "A",
         because: "Since standard runtimes like runc are built in Go, using Go allowed me to directly study and implement the same patterns (like the double-fork execution model) while keeping the code accessible to other backend engineers.",
-        wouldDoDifferently: "Implement a proper network bridge (veth pairs) rather than just local unshare to allow containers to talk to the host network."
+        wouldDoDifferently: "Implement a proper network bridge (veth pairs) instead of only loopback, to allow containers to talk to the host network."
       }
     ],
-    stack: ["Go", "Linux Namespaces", "cgroups v2", "OverlayFS", "Cobra", "Gin", "HTML5/JS"],
+    stack: ["Go", "Linux Namespaces", "cgroups v2", "OverlayFS", "Cobra", "net/http", "HTML5/JS"],
     image: "/projects/krate.webp",
+    concept: true,
     links: {
       github: "https://github.com/solmyst/krate",
     },
@@ -218,7 +221,7 @@ export const projects: Project[] = [
     name: "AI Resume Tailor",
     tagline: "Tailor a resume to the role, with context.",
     userProblem: "I noticed students spending hours manually tweaking resumes for different job descriptions. Instead of generic keyword stuffing, they needed a smart engine that understands semantic context and maps skills directly to JD requirements automatically.",
-    outcome: "Built and launched a platform that improves ATS alignment through automated scoring, job-description-based optimization, and RAG-driven semantic matching.",
+    outcome: "A live tool that scores a résumé against a job description, suggests edits for that role and uses RAG to match experience by meaning, not only by keyword.",
     whatIBuilt: "Designed a resume-tailoring workflow that compares a candidate's experience with a job description, scores alignment, and uses retrieval-augmented generation to support relevant edits.",
     decisions: [
       {
@@ -226,18 +229,19 @@ export const projects: Project[] = [
         date: "Jul 2025",
         context: "build",
         statement: "Python/Flask vs. Node.js for the tailoring engine",
-        optionA: { label: "Python/Flask", why: "Rich NLP ecosystem (spaCy, Transformers) and easy model integration." },
+        optionA: { label: "Python/Flask", why: "Rich NLP ecosystem and easy model integration." },
         optionB: { label: "Node.js", why: "Consistent stack with the frontend, faster for I/O bound tasks." },
         chose: "A",
-        because: "The core value of this app is NLP accuracy. Python's mature libraries for PDF parsing and semantic analysis saved months of dev time compared to building equivalent logic in Node.",
+        because: "The core value of this app is NLP accuracy. Python already had mature libraries for PDF parsing and semantic search, which I would have had to write or wrap in Node.",
         wouldDoDifferently: "Use a task queue like Celery for the tailoring process to avoid blocking the API worker during heavy AI inference."
       }
     ],
-    stack: ["React 18", "Python Flask", "spaCy", "Tailwind CSS", "OpenAI GPT", "TypeScript"],
+    stack: ["React 18", "Python Flask", "ChromaDB", "Tailwind CSS", "OpenAI GPT", "TypeScript"],
     image: "/projects/AI-resume-tailor.webp",
     links: {
       github: "https://github.com/solmyst/ai-resume-tailor",
       live: "https://solmyst.github.io/ai-resume-tailor/",
+      note: "The free server sleeps when nobody uses it, so the first try can take a minute.",
     },
   },
   {
@@ -266,6 +270,7 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/solmyst/MemeForge-AI",
       live: "https://solmyst.github.io/MemeForge-AI/",
+      note: "Anyone can open the page. Writing memes needs Ollama running on your own computer.",
     },
   },
   {
@@ -274,7 +279,7 @@ export const projects: Project[] = [
     name: "F1 Pit Wall Dashboard",
     tagline: "High-performance Electron telemetry widget with CSS3 animations.",
     userProblem: "To create a cinematic, 'Always-on-Top' race tracking experience, standard web apps fall short. The technical goal was to engineer a native desktop widget that delivers real-time telemetry with zero lag and frameless OS integration.",
-    outcome: "Engineered a unique 'Morphing Window' that shrinks from a full dashboard to a compact desktop widget. Implemented dynamic team-based theming for all 11 F1 teams.",
+    outcome: "A 'Morphing Window' shrinks from a full dashboard to a compact desktop widget. The colours change to match any of the 11 F1 teams.",
     whatIBuilt: "Native desktop app via Electron. Built a high-fidelity UI with vanilla JS and CSS keyframe animations for that 'racing feel'. Integrated a live race simulation and team radio ticker.",
     decisions: [
       {
@@ -319,6 +324,7 @@ export const projects: Project[] = [
     ],
     stack: ["Flutter", "Dart", "Spring Boot", "MySQL", "Java", "Provider"],
     image: "/projects/trip-optimizer.webp",
+    concept: true,
     links: {
       github: "https://github.com/solmyst/Trip_Helper",
     },
@@ -357,7 +363,7 @@ export const projects: Project[] = [
     name: "ASCII Video Filter",
     tagline: "The world through a developer's eyes.",
     userProblem: "Boring video feeds. I wanted to turn reality into code in real-time.",
-    outcome: "Zero-latency ASCII transformation of live video. Correctly maps pixel luminosity to character density.",
+    outcome: "Turns live video into ASCII characters in the browser. Maps pixel luminosity to character density.",
     whatIBuilt: "TypeScript implementation using a hidden canvas for pixel sampling. Optimized character lookup using a pre-calculated density string. Fully responsive camera interface.",
     decisions: [
       {
@@ -368,7 +374,7 @@ export const projects: Project[] = [
         optionA: { label: "TypeScript", why: "Type safety for complex pixel buffer manipulations." },
         optionB: { label: "JavaScript", why: "Zero build step, faster 'edit-and-refresh' cycle." },
         chose: "A",
-        because: "Pixel manipulation code is notoriously buggy. Having types for the `Uint8ClampedArray` and canvas contexts saved countless hours of debugging 'undefined' values in the render loop.",
+        because: "Pixel manipulation code is notoriously buggy. Types for the `Uint8ClampedArray` and canvas contexts catch 'undefined' values before they reach the render loop.",
         wouldDoDifferently: "Use WebGL shaders to perform the ASCII mapping on the GPU for even higher resolution support."
       }
     ],
@@ -425,7 +431,7 @@ export const decisionsLog: Decision[] = [
     optionA: { label: "React Context API", why: "No extra dependencies, built-in to React core." },
     optionB: { label: "Zustand", why: "Minimal boilerplate, optimized re-renders out of the box." },
     chose: "B",
-    because: "For complex apps like the AI Interview Coach, managing state transitions (listening, processing, speaking) with Context led to unnecessary re-renders of the entire UI. Zustand's selector-based approach kept the 60FPS requirement intact.",
+    because: "For complex apps like the AI Interview Coach, managing state transitions (listening, processing, speaking) with Context led to unnecessary re-renders of the entire UI. With Zustand's selectors, only the part that changed re-renders.",
     wouldDoDifferently: "Use a more structured state machine (like XState) for the interview flow to handle edge cases in voice interruption better."
   },
   ...firstDecision("memeforge"),
@@ -650,7 +656,7 @@ export const timeline = [
   {
     year: "Now",
     title: "Building and interviewing",
-    description: "Shipping krate (container runtime in Go), deepening system design, and actively looking for product roles where I can own outcomes end to end."
+    description: "Building InterviewAce and Relay Voice, deepening system design, and actively looking for product roles where I can own outcomes end to end."
   },
   {
     year: "2026",
@@ -759,7 +765,7 @@ export const easterEggData = {
     "$ diagnostic: checking_core_vitals...",
     "$ ----------------------------------",
     "$ engineering: [####################] 100%",
-    "$ product_sense: [##################--] 90%",
+    "$ product_sense: [####################] 100%",
     "$ aesthetic: [####################] 100%",
     "$ caffeination: [####################] 100%",
     "$ ----------------------------------",

@@ -4,6 +4,7 @@ import Hero from "@/components/hero";
 import ProofBanner from "@/components/proof-banner";
 import DualIdentity from "@/components/dual-identity";
 import Experience from "@/components/experience";
+import CaseStudies from "@/components/case-studies";
 import Projects from "@/components/projects";
 import Decisions from "@/components/decisions";
 import SandSimulator from "@/components/sand-simulator";
@@ -18,15 +19,17 @@ const Divider = () => <div className="w-full h-px bg-border-subtle max-w-7xl mx-
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col">
+      <a href="#main-content" className="skip-link">Skip to content</a>
       <LoadingScreen />
       <Nav />
 
-      <main className="flex-1 w-full">
+      <main id="main-content" tabIndex={-1} className="flex-1 w-full outline-none">
         <Hero />
         <ProofBanner />
         <DualIdentity />
         <Divider />
         <Experience />
+        <CaseStudies />
         <Divider />
         <Projects />
         <Divider />

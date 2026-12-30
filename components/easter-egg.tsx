@@ -90,6 +90,11 @@ export default function EasterEgg() {
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-[100] bg-bg-base/95 backdrop-blur-sm flex items-center justify-center p-6 cursor-pointer"
           onClick={() => setActive(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Diagnostic terminal"
+          tabIndex={-1}
+          ref={(element) => element?.focus()}
         >
           <div className="max-w-2xl w-full bg-[#0a0a0a] border border-[#333] rounded-lg shadow-2xl overflow-hidden font-mono text-sm text-green cursor-default" onClick={e => e.stopPropagation()}>
             <div className="flex items-center gap-2 px-4 py-2 bg-[#1a1a1a] border-b border-[#333]">

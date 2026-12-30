@@ -64,6 +64,7 @@ export default function Projects() {
             isExpanded={expandedId === project.id}
             isThumbnail={expandedId !== null && expandedId !== project.id}
             onToggle={(e) => {
+              if (window.getSelection()?.toString()) return; // the reader is copying text, not closing the card
               byKeyboard.current = e.detail === 0; // a click made with Enter or Space has no pointer count
               setExpandedId(expandedId === project.id ? null : project.id);
             }}
@@ -139,7 +140,7 @@ function ProjectEntry({
             {project.image ? (
               <Image 
                 src={project.image}
-                alt={`${project.name} screenshot`}
+                alt={`${project.name} ${project.concept ? "concept image" : "screenshot"}`}
                 fill
                 className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
@@ -148,6 +149,9 @@ function ProjectEntry({
                 <Code2 className="w-12 h-12 text-text-tertiary/40" />
               </div>
             )}
+            {project.concept && (
+              <span className="absolute left-3 bottom-3 px-2 py-1 rounded-md bg-black/75 text-[11px] font-mono text-white">Concept image</span>
+            )}
           </div>
 
           <div className="flex-1 min-w-0 flex flex-col">
@@ -155,7 +159,7 @@ function ProjectEntry({
               <span className="text-sm text-accent">{number}</span>
               <span className={`px-2.5 py-1 rounded-md border text-[10px] uppercase tracking-widest inline-flex items-center gap-1.5 ${status.badge}`}>
                 <span className={`w-1.5 h-1.5 rounded-full ${status.dot}`} />
-                {project.status === "live" ? "PRODUCTION" : project.status}
+                {project.status}
               </span>
             </div>
 
@@ -187,6 +191,9 @@ function ProjectEntry({
                   <GitBranch className="w-3.5 h-3.5" /> {isExpanded ? "REPOSITORY" : "SOURCE"}
                 </a>
               )}
+              {isExpanded && project.links.note && (
+                <span className="order-last w-full font-sans text-[13px] normal-case tracking-normal text-text-secondary">{project.links.note}</span>
+              )}
               <ChevronDown aria-hidden="true" className={`ml-auto w-5 h-5 text-text-tertiary group-hover:text-accent transition ${isExpanded ? "rotate-180" : ""}`} />
             </div>
           </div>
@@ -202,7 +209,9 @@ function ProjectEntry({
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden"
+              className="overflow-hidden cursor-auto"
+              data-cursor="default"
+              onClick={(e) => e.stopPropagation()}
             >
               <div className="pt-8 mt-8 md:pt-10 md:mt-10 border-t border-border-default">
                 <div className="flex items-center gap-3 mb-6">
@@ -297,7 +306,7 @@ function LabCard({ lab, index, featured, wide }: { lab: (typeof labProjects)[0];
             }`}
           >
             <span className={`w-1 h-1 rounded-full ${lab.status === "live" ? "bg-green animate-pulse" : "bg-text-tertiary"}`} />
-            {lab.status === "live" ? "Production" : lab.status}
+            {lab.status}
           </span>
         </div>
         <a

@@ -172,7 +172,6 @@ export const projects: Project[] = [
     ],
     stack: ["Go", "Linux Namespaces", "cgroups v2", "OverlayFS", "Cobra", "net/http", "HTML5/JS"],
     image: "/projects/krate.webp",
-    concept: true,
     links: {
       github: "https://github.com/solmyst/krate",
     },

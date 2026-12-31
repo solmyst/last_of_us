@@ -49,34 +49,11 @@ export default function About() {
                 className="absolute left-0 top-0 w-[2px] h-full bg-gradient-to-b from-accent via-pm-accent to-transparent origin-top rounded-full shadow-[0_0_15px_rgba(108,99,255,0.5)]"
               />
 
-              {/* Shimmering surface */}
-              <motion.div
-                style={{
-                  scaleY: pathLength,
-                  backgroundImage: "linear-gradient(180deg, rgba(108,99,255,0) 0%, rgba(108,99,255,0.6) 30%, rgba(108,99,255,0.15) 60%, rgba(108,99,255,0) 100%)",
-                  backgroundSize: "100% 60%"
-                }}
-                animate={{ backgroundPosition: ["0% 0%", "0% 100%"] }}
-                transition={{ duration: 2.8, repeat: Infinity, ease: "linear" }}
-                className="absolute left-[-1px] top-0 w-[4px] h-full origin-top rounded-full opacity-70"
-              />
-
               {/* Misty glow */}
               <motion.div
                 style={{ scaleY: pathLength }}
                 className="absolute left-[-6px] top-0 w-[14px] h-full origin-top rounded-full bg-accent/10 blur-[10px]"
               />
-
-              {/* Droplets */}
-              {[0.2, 0.5, 0.75].map((pos, i) => (
-                <motion.span
-                  key={i}
-                  style={{ top: `${pos * 100}%` }}
-                  animate={{ y: [0, 10, 0], opacity: [0.2, 0.7, 0.2] }}
-                  transition={{ duration: 2 + i, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute -left-[3px] w-2 h-2 rounded-full bg-accent/50 blur-[1px]"
-                />
-              ))}
             </div>
 
             <div className="flex flex-col gap-16">

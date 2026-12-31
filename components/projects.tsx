@@ -49,10 +49,9 @@ export default function Projects() {
           <span className="font-mono text-sm tracking-widest text-accent uppercase">02. WORK</span>
           <div className="h-[1px] w-24 bg-border-strong" />
         </div>
-        <h2 className="text-2xl md:text-4xl font-bold text-text-primary uppercase tracking-tight">SHIPPED WORK</h2>
+        <h2 className="text-2xl md:text-4xl font-bold text-text-primary uppercase tracking-tight">PROJECTS</h2>
         <p className="text-text-secondary mt-2 max-w-2xl">
-          A selection of projects where I handled the full lifecycle from system design to production deployment. 
-          Focusing on performance, privacy, and high-fidelity UX.
+          Things I designed and built myself. Open a card for the decisions behind it.
         </p>
       </motion.div>
 
@@ -95,12 +94,11 @@ function ProjectEntry({
   const status = statusStyles[project.status] ?? defaultStatusStyle;
   // The lead project takes a full row, which also leaves an even number of cards below it
   const wide = isExpanded || (index === 0 && !isThumbnail);
-  const cursor = isExpanded ? "collapse" : "project";
 
   // The whole card is a click target for the mouse. The button is the same action for keyboards
   // and screen readers: its click bubbles up to the card, so it has no handler of its own.
   const title = (
-    <button type="button" aria-expanded={isExpanded} data-cursor={cursor} className="text-left group-hover:text-accent transition-colors">
+    <button type="button" aria-expanded={isExpanded} className="text-left group-hover:text-accent transition-colors">
       {project.name}
     </button>
   );
@@ -117,7 +115,6 @@ function ProjectEntry({
         isExpanded ? "flex flex-col p-6 md:p-10 bg-bg-surface border-accent/40 shadow-2xl shadow-black/10 dark:shadow-black/40" :
         "flex flex-col p-6 md:p-8 bg-bg-surface border-border-default hover:border-accent/50 hover:shadow-xl hover:shadow-accent/5"
       } ${wide ? "lg:col-span-2" : ""}`}
-      data-cursor={cursor}
       onClick={onToggle}
     >
       {isThumbnail ? (
@@ -140,7 +137,7 @@ function ProjectEntry({
             {project.image ? (
               <Image 
                 src={project.image}
-                alt={`${project.name} ${project.concept ? "concept image" : "screenshot"}`}
+                alt={`${project.name} screenshot`}
                 fill
                 className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
@@ -148,9 +145,6 @@ function ProjectEntry({
               <div className="w-full h-full flex items-center justify-center">
                 <Code2 className="w-12 h-12 text-text-tertiary/40" />
               </div>
-            )}
-            {project.concept && (
-              <span className="absolute left-3 bottom-3 px-2 py-1 rounded-md bg-black/75 text-[11px] font-mono text-white">Concept image</span>
             )}
           </div>
 
@@ -210,7 +204,6 @@ function ProjectEntry({
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="overflow-hidden cursor-auto"
-              data-cursor="default"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="pt-8 mt-8 md:pt-10 md:mt-10 border-t border-border-default">
@@ -323,7 +316,7 @@ function LabCard({ lab, index, featured, wide }: { lab: (typeof labProjects)[0];
       <div className="flex flex-col flex-1">
         <h3 className={`font-bold text-text-primary leading-tight ${featured ? "text-2xl md:text-3xl" : "text-xl"}`}>{lab.name}</h3>
         <p className={`mt-2 font-medium text-text-primary/90 ${featured ? "text-base md:text-lg max-w-xl" : "text-sm"}`}>{lab.tagline}</p>
-        <p className={`mt-4 text-sm text-text-secondary leading-relaxed ${featured ? "max-w-2xl" : "line-clamp-3"}`}>{lab.outcome}</p>
+        <p className={`mt-4 text-sm text-text-secondary leading-relaxed ${featured ? "max-w-2xl" : ""}`}>{lab.outcome}</p>
 
         <div className="mt-5 flex flex-wrap gap-2">
           {lab.stack.slice(0, featured ? 6 : 3).map(tech => (

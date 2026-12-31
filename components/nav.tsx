@@ -56,7 +56,7 @@ export default function Nav() {
           </a>
 
           {/* Desktop Nav Links */}
-          <nav aria-label="Main" className="hidden md:flex items-center gap-6">
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-6">
             {NAV_LINKS.map((link) => {
               const active = activeId === link.href.substring(1);
               return (
@@ -70,7 +70,7 @@ export default function Nav() {
                 </a>
               );
             })}
-            <a href="https://buildverse.anush.tech/" className="text-[14px] font-medium text-text-secondary hover:text-text-primary transition-colors">3D world ↗</a>
+            <a href="https://buildverse.anush.tech/" className="text-[14px] font-medium text-text-secondary hover:text-text-primary transition-colors">3D city ↗</a>
           </nav>
 
           {/* Action Buttons */}
@@ -80,7 +80,6 @@ export default function Nav() {
               <a
                 href={personal.github}
                 target="_blank"
-                data-cursor="external"
                 className="p-2 rounded-md text-text-secondary hover:text-text-primary hover:bg-bg-elevated transition-colors"
                 title="GitHub profile"
                 aria-label="GitHub profile"
@@ -91,7 +90,6 @@ export default function Nav() {
             <a
               href={personal.resume}
               target="_blank"
-              data-cursor="external"
               className="hidden sm:flex items-center bg-accent text-bg-base px-5 py-2 rounded-full text-[14px] font-bold hover:bg-accent/85 transition-colors"
             >
               Resume
@@ -100,7 +98,7 @@ export default function Nav() {
             {/* Mobile Menu Toggle */}
             <button
               type="button"
-              className="md:hidden p-2.5 rounded-full text-text-secondary hover:text-text-primary"
+              className="lg:hidden p-2.5 rounded-full text-text-secondary hover:text-text-primary"
               onClick={() => menuRef.current?.showModal()}
               aria-haspopup="dialog"
               aria-label="Open navigation menu"
@@ -141,7 +139,7 @@ export default function Nav() {
               </a>
             ))}
             <a href="https://buildverse.anush.tech/" style={{ "--d": "0.2s" } as CSSProperties} className="rise text-xl font-semibold text-text-secondary hover:text-accent transition-colors">
-              Explore my 3D world ↗
+              Explore my 3D city ↗
             </a>
 
             <div style={{ "--d": "0.25s" } as CSSProperties} className="rise flex flex-col items-center gap-8 pt-8 border-t border-border-default w-full">

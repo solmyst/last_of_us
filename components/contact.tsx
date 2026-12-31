@@ -29,7 +29,6 @@ export default function Contact() {
 
         <a
           href={`mailto:${personal.email}`}
-          data-cursor="link"
           className="inline-block max-w-full [overflow-wrap:anywhere] text-lg sm:text-2xl md:text-3xl font-mono text-accent hover:text-text-primary transition-colors mb-14 relative group"
         >
           {personal.email}
@@ -37,19 +36,19 @@ export default function Contact() {
         </a>
 
         <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10 font-mono text-[13px] text-text-secondary uppercase tracking-wider">
-          <a href={personal.github} target="_blank" data-cursor="external" className="hover:text-accent transition-colors flex items-center gap-2 py-1 group">
+          <a href={personal.github} target="_blank" className="hover:text-accent transition-colors flex items-center gap-2 py-1 group">
             <GitBranch className="w-4 h-4 group-hover:rotate-12 transition-transform" /> GITHUB
           </a>
-          <a href={personal.linkedin} target="_blank" data-cursor="external" className="hover:text-accent transition-colors flex items-center gap-2 py-1 group">
+          <a href={personal.linkedin} target="_blank" className="hover:text-accent transition-colors flex items-center gap-2 py-1 group">
             LinkedIn
           </a>
-          <a href={personal.twitter} target="_blank" data-cursor="external" className="hover:text-accent transition-colors flex items-center gap-2 py-1 group">
+          <a href={personal.twitter} target="_blank" className="hover:text-accent transition-colors flex items-center gap-2 py-1 group">
             X
           </a>
-          <a href={personal.leetcode} target="_blank" data-cursor="external" className="hover:text-accent transition-colors flex items-center gap-2 py-1 group">
+          <a href={personal.leetcode} target="_blank" className="hover:text-accent transition-colors flex items-center gap-2 py-1 group">
             LeetCode
           </a>
-          <a href={personal.resume} target="_blank" data-cursor="external" className="hover:text-accent transition-colors flex items-center gap-2 py-1 group">
+          <a href={personal.resume} target="_blank" className="hover:text-accent transition-colors flex items-center gap-2 py-1 group">
             RESUME
           </a>
         </div>

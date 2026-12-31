@@ -38,19 +38,19 @@ export default function Hero() {
           </p>
 
           <div style={after(0.38)} className="rise flex flex-wrap items-center gap-x-6 gap-y-4 text-sm font-mono">
-            <a href="#projects" data-cursor="link" className="rounded-full bg-accent px-5 py-2.5 font-bold text-bg-base hover:bg-accent/85 transition-colors">
+            <a href="#projects" className="rounded-full bg-accent px-5 py-2.5 font-bold text-bg-base hover:bg-accent/85 transition-colors">
               see my work
             </a>
-            <a href="https://buildverse.anush.tech/" data-cursor="link" className="rounded-full border border-border-strong px-5 py-2.5 font-bold text-text-primary hover:border-accent hover:text-accent transition-colors">
+            <a href="https://buildverse.anush.tech/" className="rounded-full border border-border-strong px-5 py-2.5 font-bold text-text-primary hover:border-accent hover:text-accent transition-colors">
               walk my 3D city
             </a>
-            <a href={personal.github} target="_blank" rel="noopener noreferrer" data-cursor="external" className={`${linkClass} group`}>
+            <a href={personal.github} target="_blank" rel="noopener noreferrer" className={`${linkClass} group`}>
               <GitBranch className="w-3.5 h-3.5 group-hover:rotate-12 transition-transform" /> GITHUB
             </a>
-            <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" data-cursor="external" className={linkClass}>
+            <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
               LINKEDIN
             </a>
-            <a href={personal.leetcode} target="_blank" rel="noopener noreferrer" data-cursor="external" className={linkClass}>
+            <a href={personal.leetcode} target="_blank" rel="noopener noreferrer" className={linkClass}>
               LEETCODE
             </a>
           </div>

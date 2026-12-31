@@ -15,7 +15,6 @@ export interface Project {
   decisions: Decision[];     // the key architectural/product decisions made
   stack: string[];
   image?: string;
-  concept?: boolean;         // the image is concept art, not a capture of the running project
   links: {
     live?: string;
     github?: string;
@@ -248,8 +247,8 @@ export const projects: Project[] = [
     status: "live",
     name: "MemeForge AI",
     tagline: "Local-first AI meme generation. Snap, Roast, Repeat.",
-    userProblem: "I wanted to build a native-feeling app for generating culturally specific, 'unhinged' memes. The challenge was doing this entirely on-device to ensure maximum privacy without relying on expensive, generic cloud APIs.",
-    outcome: "100% local inference via Ollama. Features multiple humor personalities including 'GenZ Brainrot' and 'Desi Roast'. Works offline and is PWA-ready.",
+    userProblem: "I wanted to build a native-feeling app for generating culturally specific, 'unhinged' memes. The challenge was running it on my own computer, without depending on paid cloud APIs.",
+    outcome: "Runs on local Ollama models by default; a cloud key is optional. Features multiple humor personalities including 'GenZ Brainrot' and 'Desi Roast'. PWA-ready.",
     whatIBuilt: "Next.js 14 app hitting local Ollama (Llava/Moondream) for vision-to-caption. Custom HTML5 Canvas engine for baking captions onto images. PWA manifest for native-like installation.",
     decisions: [
       {
@@ -277,7 +276,7 @@ export const projects: Project[] = [
     status: "live",
     name: "F1 Pit Wall Dashboard",
     tagline: "High-performance Electron telemetry widget with CSS3 animations.",
-    userProblem: "To create a cinematic, 'Always-on-Top' race tracking experience, standard web apps fall short. The technical goal was to engineer a native desktop widget that delivers real-time telemetry with zero lag and frameless OS integration.",
+    userProblem: "To create a cinematic, 'Always-on-Top' race tracking experience, standard web apps fall short. The technical goal was to engineer a native desktop widget that sits on top of other windows without a frame.",
     outcome: "A 'Morphing Window' shrinks from a full dashboard to a compact desktop widget. The colours change to match any of the 11 F1 teams.",
     whatIBuilt: "Native desktop app via Electron. Built a high-fidelity UI with vanilla JS and CSS keyframe animations for that 'racing feel'. Integrated a live race simulation and team radio ticker.",
     decisions: [
@@ -304,7 +303,7 @@ export const projects: Project[] = [
     id: "trip-helper",
     status: "shipped",
     name: "Trip Helper (Indian Roads)",
-    tagline: "Road trip planning with accurate toll and fuel estimates.",
+    tagline: "Road trip planning with toll and fuel estimates.",
     userProblem: "Indian highway travelers struggle with unpredictable toll costs and fuel estimation. Generic maps don't provide a granular expense breakdown for specific car models.",
     outcome: "Built an end-to-end trip planner that estimates tolls, fuel, and even food expenses. Integrated standard Indian emergency services and highway helplines.",
     whatIBuilt: "Flutter mobile app with a Spring Boot (Java) backend. Implemented a Haversine-based distance calculation and a custom toll plaza matching algorithm. Persistent user data via MySQL.",
@@ -322,8 +321,6 @@ export const projects: Project[] = [
       }
     ],
     stack: ["Flutter", "Dart", "Spring Boot", "MySQL", "Java", "Provider"],
-    image: "/projects/trip-optimizer.webp",
-    concept: true,
     links: {
       github: "https://github.com/solmyst/Trip_Helper",
     },
@@ -669,8 +666,8 @@ export const timeline = [
   },
   {
     year: "2025",
-    title: "Motor Insurance & AI products @ Park+",
-    description: "Doubled daily test-drive bookings and built the review ecosystem. Part of the core team that grew Motor Insurance from 2K to 14K DAU (7x) and daily policy sales from 5 to 60 (12x) in eight weeks. Built AI Interview Coach and AI Resume Tailor end to end."
+    title: "Motor Insurance @ Park+",
+    description: "Helped double daily test-drive bookings and build the review ecosystem. Part of the core team that grew Motor Insurance from 2K to 14K DAU (7x) and daily policy sales from 5 to 60 (12x) in eight weeks. Outside work, built AI Interview Coach and AI Resume Tailor."
   },
   {
     year: "2024",
@@ -689,7 +686,7 @@ export const timeline = [
 export const heroData = {
   roles: ["PRODUCT MANAGER", "BUILDER"],
   tagline: "Thinks in funnels. Builds in code. Measures in outcomes.",
-  description: "Four product internships at Park+, with increasing ownership across insurance, automotive discovery, and consumer trust. I connect user research and product decisions with the technical depth to build and ship.",
+  description: "Four product internships at Park+. I was part of the core team that grew Motor Insurance from 2,000 to 14,000 daily users and from 5 to 60 policies a day in eight weeks. I also design, build and ship my own products.",
 };
 
 export const dualIdentityData = {
@@ -727,14 +724,14 @@ export const dualBrainData = {
     { text: "import { Ollama } from 'ollama'", type: "import" },
     { text: "", type: "blank" },
     { text: "const generateMeme = async (", type: "code" },
-    { text: "  image: File,", type: "code" },
+    { text: "  image: string,", type: "code" },
     { text: "  context: string", type: "code" },
     { text: ") => {", type: "code" },
     { text: "  const model = new Ollama()", type: "code" },
-    { text: "  // zero api cost. always.", type: "comment" },
-    { text: "  return model.vision({", type: "code" },
+    { text: "  // zero api cost", type: "comment" },
+    { text: "  return model.generate({", type: "code" },
     { text: "    model: 'llava',", type: "code" },
-    { text: "    image, context", type: "code" },
+    { text: "    prompt: context, images: [image]", type: "code" },
     { text: "  })", type: "code" },
     { text: "}", type: "code" },
   ],
@@ -742,7 +739,7 @@ export const dualBrainData = {
     { text: "User problem identified", done: true },
     { text: "Riskiest assumption: GPU availability", done: true },
     { text: "MVP scope locked", done: true },
-    { text: "Privacy req: local-only", done: true },
+    { text: "Privacy req: local first", done: true },
     { text: "Success metric: zero API cost", done: true },
     { text: "Ship. Iterate.", done: false, active: true },
   ],

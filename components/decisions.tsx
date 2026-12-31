@@ -56,7 +56,6 @@ function DecisionAccordion({ decision }: { decision: Decision }) {
   return (
     <div
       className="relative pl-10 md:pl-12 group"
-      data-cursor="expand"
     >
       {/* Dynamic left border for this item when open */}
       <motion.div
